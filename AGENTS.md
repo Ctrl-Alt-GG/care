@@ -37,8 +37,9 @@ site for the LAN. Read the [README](README.md) to run it and the matching
 - Use Tailwind utilities and the brand tokens in `assets/css/main.css`.
   Keep the Tailwind import, typography plugin and system dark mode. Shared
   styles belong in `@layer components`. Use `icon.html` for SVGs in `assets/icons/`.
-- `static/favicon.svg` is the site icon. `favicon.ico` (16, 32 and 48 px)
-  and `apple-touch-icon.png` (180 px on a white tile) are exports of it for
+- `static/favicon.svg` is the site icon: the red GG logo filling the square.
+  `favicon.ico` (16, 32 and 48 px) and `apple-touch-icon.png` (180 px, fully
+  opaque because iOS paints transparent pixels black) are exports of it for
   browsers that can't use SVG icons. Export both again whenever the SVG changes.
 
 ## Build and deployment
