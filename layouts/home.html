@@ -1,94 +1,49 @@
 {{ define "main" }}
 {{- $page := . -}}
-{{- $featured := slice -}}
-  <div class="hidden print:block">
-    <p class="text-4xl font-bold">{{ site.Title }}</p>
-    <p class="my-6 text-3xl">{{ (urls.Parse site.BaseURL).Host }}{{ .RelPermalink }}</p>
-  </div>
-  <div class="grid items-start gap-5 md:grid-cols-[1.4fr_1fr] md:gap-8 lg:gap-12 print:block">
-    <section>
-      <h1 class="mb-2 text-2xl font-bold tracking-tight sm:text-4xl print:hidden">{{ .Title }}</h1>
-      <div class="mb-4 text-sm leading-relaxed sm:text-base print:text-xl [&_a]:whitespace-nowrap [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-2 [&_a]:text-brand-600 dark:[&_a]:text-brand-200 print:[&_a]:text-black">
-        {{ .Content }}
-      </div>
-      <div class="mb-3 grid grid-cols-2 gap-2 sm:gap-3 print:hidden">
-        {{ range slice (dict "page" "/software/join-game" "icon" "gamepad") (dict "page" "/logistics/find-a-team" "icon" "team") }}
-          {{ $guide := site.GetPage .page }}
-          {{ $featured = $featured | append $guide.RelPermalink }}
-          <a href="{{ $guide.RelPermalink }}" class="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-600 px-2 py-2 text-center text-sm font-bold text-balance text-white hover:bg-brand-700 sm:text-base dark:bg-brand-200 dark:text-brand-950 dark:hover:bg-brand-100">
-            {{ partial "icon.html" (dict "name" .icon "class" "hidden size-6 shrink-0 sm:block") }}
-            {{ $guide.LinkTitle }}
-          </a>
-        {{ end }}
-      </div>
-      {{- $problems := slice
+  <div class="mx-auto max-w-2xl print:max-w-none">
+    <div class="hidden print:block">
+      <p class="text-4xl font-bold">{{ site.Title }}</p>
+      <p class="my-6 text-3xl">{{ (urls.Parse site.BaseURL).Host }}{{ .RelPermalink }}</p>
+    </div>
+    <h1 class="mb-2 text-2xl font-bold tracking-tight sm:text-4xl print:hidden">{{ .Title }}</h1>
+    <div class="text-sm leading-relaxed sm:text-base print:text-xl [&_a]:whitespace-nowrap [&_a]:font-semibold [&_a]:text-brand-600 [&_a]:underline [&_a]:underline-offset-2 dark:[&_a]:text-brand-200 print:[&_a]:text-black">
+      {{ .Content }}
+    </div>
+    <div class="my-4 grid grid-cols-2 gap-2 sm:my-6 sm:gap-4 print:hidden">
+      {{ range slice (dict "page" "/software/join-game" "icon" "gamepad") (dict "page" "/logistics/find-a-team" "icon" "team") }}
+        {{ $guide := site.GetPage .page }}
+        <a href="{{ $guide.RelPermalink }}" class="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-600 px-2 py-2 text-center text-sm font-bold text-balance text-white hover:bg-brand-700 sm:text-base dark:bg-brand-200 dark:text-brand-950 dark:hover:bg-brand-100">
+          {{ partial "icon.html" (dict "name" .icon "class" "hidden size-6 shrink-0 sm:block") }}
+          {{ $guide.LinkTitle }}
+        </a>
+      {{ end }}
+    </div>
+    <ul class="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 print:hidden">
+      {{ range slice
         (dict "label" "offline" "icon" "network" "page" "/network/network-troubleshooting")
-        (dict "label" "missing" "icon" "pc" "page" "/network/cant-see-the-server" "anchor" "#missing")
-        (dict "label" "rejected" "icon" "gamepad" "page" "/network/cant-see-the-server" "anchor" "#rejected")
+        (dict "label" "missing" "icon" "pc" "page" "/network/cant-see-the-server#missing")
+        (dict "label" "rejected" "icon" "gamepad" "page" "/network/cant-see-the-server#rejected")
         (dict "label" "lag" "icon" "ping" "page" "/network/my-ping-is-terrible")
         (dict "label" "launch" "icon" "hardware" "page" "/software/game-launcher-fixes")
         (dict "label" "power" "icon" "power" "page" "/hardware/pc-wont-start")
-      -}}
-      <ul class="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900 print:hidden">
-        {{ range $problems }}
-          {{ $href := relref $page .page }}
-          {{ $featured = $featured | append $href }}
-          <li>
-            <a href="{{ $href }}{{ .anchor }}" class="group flex min-h-12 items-center gap-2.5 px-3 py-2 text-[0.9375rem] font-semibold leading-snug text-balance hover:text-brand-600 sm:min-h-17 sm:gap-4 sm:px-5 sm:py-3 sm:text-lg dark:hover:text-brand-300">
-              {{ partial "icon.html" (dict "name" .icon "class" "size-5 shrink-0 text-brand-600 sm:size-6 dark:text-brand-300") }}
-              {{ i18n .label }}
-              {{ partial "icon.html" (dict "name" "arrow-right" "class" "ml-auto size-5 shrink-0 text-zinc-500 group-hover:text-current dark:text-zinc-400") }}
-            </a>
-          </li>
-        {{ end }}
-      </ul>
-      <p class="mt-4 text-sm md:hidden print:hidden">
-        {{ i18n "staff" }}
-        <a class="font-semibold text-brand-600 underline underline-offset-2 dark:text-brand-200" href="{{ relref . "/help" }}">{{ i18n "contact" }}</a>
-      </p>
-    </section>
-    <div class="flex flex-col gap-5">
-      <div class="hidden md:block print:block">{{ partial "content/help.html" . }}</div>
-      {{ range slice
-        (dict "title" "onsite" "guides" (slice "/logistics/first-hour-timeline" "/software/voice-chat-setup" "/logistics/tournaments" "/software/follow-tournament"))
-        (dict "title" "before" "guides" (slice "/lobby" "/logistics/tickets-and-registration" "/software/before-you-arrive" "/hardware/what-to-bring"))
       }}
-        <section class="print:hidden">
-          <h2 class="mb-1 text-lg font-bold">{{ i18n .title }}</h2>
-          <ul class="divide-y divide-zinc-200 dark:divide-zinc-800">
-            {{ range .guides }}
-              {{ $guide := site.GetPage . }}
-              {{ $featured = $featured | append $guide.RelPermalink }}
-              {{ partial "content/guide-link.html" $guide }}
-            {{ end }}
-          </ul>
-        </section>
-      {{ end }}
-    </div>
-  </div>
-  <section class="mt-10 border-t border-zinc-200 pt-8 dark:border-zinc-800 print:hidden">
-    <h2 class="mb-3 text-xl font-bold tracking-tight">{{ i18n "topics" }}</h2>
-    <ul class="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-      {{ range where site.Sections.ByWeight "Section" "ne" "lobby" }}
-        {{ range where .RegularPages.ByWeight "RelPermalink" "not in" $featured }}
-          {{ partial "content/guide-link.html" . }}
-        {{ end }}
+        <li>
+          <a href="{{ relref $page .page }}" class="group flex min-h-12 items-center gap-3 px-3 py-2 text-[0.9375rem] font-semibold leading-snug text-balance hover:text-brand-600 sm:min-h-14 sm:gap-4 sm:px-5 sm:text-base dark:hover:text-brand-300">
+            {{ partial "icon.html" (dict "name" .icon "class" "size-5 shrink-0 text-brand-600 dark:text-brand-300") }}
+            {{ i18n .label }}
+            {{ partial "icon.html" (dict "name" "arrow-right" "class" "ml-auto size-4 shrink-0 text-zinc-500 group-hover:text-current dark:text-zinc-400") }}
+          </a>
+        </li>
       {{ end }}
     </ul>
-    {{ with site.GetPage "/lobby" }}
-      <details class="mt-4 border-t border-zinc-200 dark:border-zinc-800">
-        <summary class="cursor-pointer py-3 font-semibold hover:underline">{{ i18n "lobbyGuides" }}</summary>
-        <ul class="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-          {{ range .RegularPages.ByWeight }}
-            {{ partial "content/guide-link.html" . }}
-          {{ end }}
-        </ul>
-      </details>
-    {{ end }}
-  </section>
-  <dl class="mt-8 hidden space-y-8 text-xl print:block">
-    {{ range slice "venue" "desk" "meeting" }}
-      <div><dt class="font-semibold">{{ i18n . }}</dt><dd class="h-14 border-b"></dd></div>
-    {{ end }}
-  </dl>
+    <h2 class="mt-6 hidden text-xl font-bold print:block">{{ i18n "help_title" }}</h2>
+    <p class="mt-4 text-sm leading-relaxed text-zinc-600 sm:mt-6 dark:text-zinc-300 print:mt-2 print:text-xl print:text-black">
+      {{ i18n "staff" }} <span class="hidden print:inline">{{ i18n "report" }}</span>
+    </p>
+    <dl class="mt-8 hidden space-y-8 text-xl print:block">
+      {{ range slice "venue" "desk" "meeting" }}
+        <div><dt class="font-semibold">{{ i18n . }}</dt><dd class="h-14 border-b"></dd></div>
+      {{ end }}
+    </dl>
+  </div>
 {{ end }}

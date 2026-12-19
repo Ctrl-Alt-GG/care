@@ -18,9 +18,9 @@ site for the LAN. Read the [README](README.md) to run it and the matching
   without the language prefix. The [content rules](.github/instructions/content-bilingual.instructions.md)
   cover moved pages and headings.
 - List each section once in `mainSections` in `hugo.toml`. Menu
-  labels come from `linkTitle` or `title`, ordered by `weight`. The home
-  page lists every guide. Put common problems and shortcuts in
-  `layouts/home.html` only when they merit a place at the top.
+  labels come from `linkTitle` or `title`, ordered by `weight`. List every
+  guide in its section. Keep `layouts/home.html` focused on joining a game,
+  finding teammates, common problems and how to reach staff.
 
 ## Templates and styling
 

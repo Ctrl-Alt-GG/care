@@ -9,9 +9,9 @@ an undated outage report.
 
 - [x] Remove both incident pages and their links. Send shared outages straight
   to staff. Keep the two deleted URLs at 404.
-- [x] Put six common problems on the [home page](layouts/home.html).
-  Give a game that won't launch its own link, separate from a PC that won't
-  start. Link every other guide directly. Put staff contact on the first screen.
+- [x] Keep the [home page](layouts/home.html) to one column with the LAN
+  start page, shortcuts for joining a game and finding teammates, six common
+  problems and a staff contact note. List the other guides in their sections.
 - [x] Consolidate the original 45 guide pairs into 19. Move contact details to [Help](content/help/_index.md),
   power requirements to [packing](content/hardware/what-to-bring.md) and
   finding players to [arrival](content/logistics/first-hour-timeline.md).
