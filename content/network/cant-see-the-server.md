@@ -1,41 +1,32 @@
 ---
-title: "Nem látom a szervert"
-date: 2026-02-27T10:00:00+01:00
-description: "Kábel ellenőrzés, portál teszt, és mit tegyél, ha semmi nem tölt be."
-draft: false
-still_stuck: true
+title: "Nem tudok csatlakozni a szerverhez"
+description: "A Spawn szerverlistájáról másold ki a címet, és nézd meg, mit tehetsz, ha a játék nem enged be."
+weight: 20
+aliases:
+  - /network/ports-and-game-connections/
+  - /software/version-mismatch/
 ---
 
+## Nem látom a szervert {#missing}
 
-Ha nem látod a játékszervert vagy a LAN portált, itt kezdd.
+1. A gépeden nyisd meg a [LAN kezdőlapját](https://www.ctrl-alt-gg.hu/), és kattints a [Serverlist](https://servers.ctrl-alt-gg.hu/) gombra.
+2. Keresd ki a játékot. Ha több szerver is van, kérdezd meg a többiektől, melyiken játszanak.
+3. Az **Addresses** alatt másold ki az egyik címet. Ha portszám is van a végén, azt se hagyd le.
 
-Először nézd meg az **[Ismert hibák](/help/known-issues/)** listát.
+Ha a lista nem tölt be, vagy **Network error!** jelenik meg rajta, [ellenőrizd a kapcsolatot]({{< relref "network-troubleshooting.md" >}}). Ha egy játékos a saját gépén indított szervert, tőle kérj meghívót vagy címet.
 
-## 1. Hálózat ellenőrzése
+## Hová írjam a címet? {#connect}
 
-Fuss át a [Hálózati hibakeresés](/network/network-troubleshooting/) lépésein, ha még nem tetted (kábel, linkfény, portál).
+- **CS2-ben** a játék beállításainál engedélyezd a [fejlesztői konzolt](https://help.steampowered.com/hu/faqs/view/4700-D10E-26BE-DDDD). Nyisd meg a konzolt, írd be, hogy `connect`, üss egy szóközt, illeszd be a címet, majd nyomj Entert.
+- **Minecraftban** a Java Editiont indítsd el. A többjátékos menüben válaszd a [közvetlen csatlakozást](https://help.minecraft.net/hc/en-us/articles/32899741198989), és illeszd be a címet.
+- **OpenTTD-ben** a [Hálózati játék](https://wiki.openttd.org/hu/Manual/H%C3%A1l%C3%B3zati%20j%C3%A1t%C3%A9k) menüben kattints a **Szerver hozzáadása** gombra. Illeszd be a címet, majd válaszd ki a szervert a listából, és kattints a **Csatlakozás** gombra.
+- **Más játékban** keresd a **Direct Connect** lehetőséget. Ha csak listából választhatsz, töröld a szűrőket, és frissítsd a listát.
 
-## 2. IP beállítás
+## Látom a szervert, de nem enged be {#rejected}
 
-A hálózati adapter legyen **IP-cím automatikus lekérése (DHCP)** módban.
+- **Más a verzió vagy hiányzik egy mod.** Kérdezd meg valakitől, aki már bent van, milyen verzióval és milyen modokkal játszik. Ha bármin változtatsz, indítsd újra a játékot.
+- **Megtelt a szerver.** Várj, amíg felszabadul egy hely, vagy válassz másik szervert.
+- **Jelszót kér.** Attól kérd el, aki a szervert indította. Versenyen szólj a meccs adminjának.
+- **Időtúllépés (Connection timed out).** Kérj meg valakit, hogy próbáljon meg ugyanarra a szerverre csatlakozni. Ha neki sikerül, [teszteld a kapcsolatodat]({{< relref "network-troubleshooting.md" >}}). Ha neki sem, [írd meg nekünk a szerver nevét és a hibát]({{< relref "/help" >}}).
 
-1. Nyomd meg: `Win + R`, írd be: `ncpa.cpl`, majd Enter.
-2. Jobb klikk az Ethernet adapteren > Tulajdonságok.
-3. Válaszd: **Internet Protocol Version 4 (TCP/IPv4)** > Tulajdonságok.
-4. Válaszd: **IP-cím automatikus lekérése**.
-
-**Statikus IP nem engedélyezett** és nem fog működni.
-
-## 3. Szerver állapot
-
-Csekkold itt: [servers.ctrl-alt-gg.hu](https://servers.ctrl-alt-gg.hu).
-
-- Ha ott piros/down, akkor mindenkinek áll.
-- Ha zöld, de te nem látod, nézd meg a tűzfalat.
-
-## 4. Tűzfal
-
-Tesztként ideiglenesen kapcsold ki a Windows Tűzfalat vagy a külső antivírus tűzfalat.
-
-- Ha megjelenik a szerver, kapcsold vissza a tűzfalat, és adj kivételt a játék futtatható fájljára.
-- Ne hagyd kikapcsolva az esemény teljes idejére.
+[Te indítottad a szervert, és senki sem tud belépni?]({{< relref "network-safety.md#hosting" >}})

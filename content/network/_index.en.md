@@ -1,4 +1,5 @@
 ---
-title: "Network & Connectivity"
-description: "Can't see the server? Ping is terrible? Start here for all connection issues."
+title: "Network"
+description: "Get your PC online, find the right game server or work out why your ping keeps spiking."
+weight: 10
 ---

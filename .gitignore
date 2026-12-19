@@ -4,3 +4,4 @@ resources/
 hugo_stats.json
 assets/css/compiled/
 node_modules/
+/discord/

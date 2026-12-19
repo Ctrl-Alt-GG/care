@@ -2,3 +2,5 @@
 !Dockerfile
 !public/
 !public/**
+!nginx/
+!nginx/default.conf

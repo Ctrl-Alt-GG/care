@@ -1,74 +1,46 @@
 ---
-description: Bilingual content rules for Markdown under content/
+description: Hungarian and English guides, section indexes and home pages
 applyTo: 'content/**/*.md'
 ---
 
-# Content rules (Hungarian + English)
+# Writing for LAN players
 
-## Pairing rule
+Write the Hungarian page first, then the English version. Start with what
+the player can do. Use the names of controls they see in each language.
+Keep an example only when it helps someone recognise a real error or setting.
+Leave out invented incidents, dialogue, seat numbers and schedules.
 
-Every page exists twice:
+Keep venue promises, deadlines and service details out of the guide until the
+organisers confirm them. Leave private information in the invitation and live
+incident updates in the event announcement channel.
 
-- `content/<section>/<slug>.md` — Hungarian (default language)
-- `content/<section>/<slug>.en.md` — English
+## Page pairs
 
-Creating, renaming, or deleting one half without the other breaks parity and
-**must not** be done. Section indexes (`_index.md` / `_index.en.md`) follow
-the same rule.
+- Create, move and retire both files together. Pair
+  `content/<section>/<slug>.md` with `content/<section>/<slug>.en.md`.
+  Each section and the home page use `_index.md` and `_index.en.md`.
+- Use a section listed in `mainSections` in `hugo.toml`.
+  The menu reads each section index in weight order. Set `linkTitle` in
+  the index if the section title is too long for the menu. Write the
+  contact details directly in the Help index for each language.
+- Use YAML front matter between `---` lines. Translate `title` and `description`.
+  Each description is one sentence of at most 160 characters.
+- Set an integer `weight` on every page. Each guide in a section needs a distinct
+  weight. Both files must have the same slug, weight and optional `date` and
+  `draft` values.
+- Let the file name determine the URL. Reserve `aliases` for moved pages.
+  Put the same old paths on both destination pages, without an `/en/` prefix.
+  For example, both home pages carry `aliases: ["/help/start-here/"]`.
+  Update inbound links and test both old URLs.
 
-## Frontmatter
+## Links and checks
 
-Required keys on every content page:
+Use `relref` for internal links, for example
+`[Segítségkérés]({{< relref "/help" >}})`.
+Use stable heading IDs for links to specific steps. Keep HTML in templates.
+Check `layouts/_shortcodes/` before using a shortcode. Describe the visible
+content of each image in the reader's language.
 
-- `title` — translated per locale.
-- `description` — translated per locale, one sentence, ≤160 characters.
-- `weight` — integer, identical across the language pair, unique within the
-  section (conventionally multiples of 10 so inserts are cheap).
-
-Optional but encouraged:
-
-- `date` — ISO date; kept identical across the pair.
-- `draft: true` while in-progress; remove before merging to `main`.
-
-Do **not** set `url`, `slug`, or `aliases` unless you are intentionally
-overriding Hugo's defaults — they will desync the two locales.
-
-## Allowed sections
-
-Sections must be declared in `mainSections` under `[languages.hu.params]` and
-`[languages.en.params]` in `hugo.toml`, and have matching menu entries. Do
-not create content in a section that is not whitelisted there.
-
-## Shortcodes
-
-Prefer the project shortcodes over raw HTML:
-
-```markdown
-{{< callout type="note" >}}
-Short heads-up for the reader.
-{{< /callout >}}
-
-{{< problem-link href="/network/wifi" icon="wifi" >}}My Wi-Fi is slow{{< /problem-link >}}
-```
-
-- `callout` types: `note`, `tip`, `warning`, `danger`.
-- `problem-link` icons: `wifi`, `hardware`, `pc`, `ping`, `network`,
-  `question`, `arrow` (falls back to `arrow-right`).
-
-Check `layouts/shortcodes/` before adding new ones — prefer extending an
-existing shortcode's parameters over forking a new variant.
-
-## Writing style
-
-- Hungarian copy is primary: write the Hungarian version first, translate to
-  English afterwards, then cross-check that tone and structure match.
-- Headings use sentence case in both locales.
-- Keep heading depth shallow (H2/H3 mostly). Hugo generates anchor links.
-- Link to other pages by `ref`/`relref`, never by hard-coded URL, so both
-  locales resolve correctly.
-
-## Assets inside content
-
-Images and downloads placed next to a Markdown file become page resources.
-Reference them via `![alt](image.webp)` rather than absolute `/static/...`
-paths so the pair stays portable.
+Run `npm run check:all` to build and verify the site. Open both pages on a
+phone and follow the steps. Record event checks in the
+[content issue](../ISSUE_TEMPLATE/content_update.md).

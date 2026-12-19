@@ -1,0 +1,17 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ if eq .Kind "404" }}
+  <title>404 · {{ i18n "not_found" }} · {{ site.Title }}</title>
+  <meta name="robots" content="noindex">
+{{ else }}
+  <title>{{ if not .IsHome }}{{ .Title | markdownify | plainify | htmlUnescape }} · {{ end }}{{ site.Title }}</title>
+  <meta name="description" content="{{ .Description | markdownify | plainify | htmlUnescape }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ range .AllTranslations }}
+    <link rel="alternate" hreflang="{{ .Language.Name }}" href="{{ .Permalink }}">
+  {{ end }}
+  {{ partial "opengraph.html" . }}
+  {{ partial "twitter_cards.html" . }}
+{{ end }}
+{{ partialCached "head/css.html" . }}
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">

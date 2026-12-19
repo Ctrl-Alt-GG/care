@@ -1,41 +1,36 @@
 ---
-title: "Your First Hour: A Timeline"
-date: 2026-02-27T10:00:00+01:00
-description: "Don't panic. Follow the plan."
-draft: false
+title: "Where do I start at the LAN?"
+linkTitle: "Check-in and the LAN start page"
+description: "Show your barcode at the door, pick a seat and open the LAN start page on your PC."
+weight: 20
+aliases:
+  - /logistics/getting-there/
 ---
 
-The first hour sets the tone. If you rush, you'll be fixing things all weekend. Take it step by step.
+Check your [ticket]({{< relref "tickets-and-registration.md#door" >}}) for the venue and start time. [Driving or looking for a lift with your PC?]({{< relref "first-hour-timeline.md#parking" >}})
 
-## 0-15 Minutes: Arrival & Load-in
+Show your barcode at the door. Seats are first come, first served, so arrive together if you want to sit together. If you want to bring a chair or need extra desk space, [check with us in advance]({{< relref "/hardware/what-to-bring.md" >}}).
 
-1. **Check in:** Show your ticket barcode (phone or printed screenshot), then collect your badge/wristband.
-2. **Find your seat:** It's first come, first served.
-3. **Drop your gear:** Put your PC/Monitor on the desk. Put bags under the table.
-4. **Say hi:** Introduce yourself to your neighbors. You'll be sitting next to them for 48 hours.
+## At your seat
 
-## 15-30 Minutes: Physical Setup
+Plug the Ethernet cable on the desk into your PC. If it's missing, tell an organiser.
 
-1. **Power:** Plug in your PC and Monitor. (Remember: 2 outlets max).
-2. **Peripherals:** Connect mouse, keyboard, headset.
-3. **Network:** Plug in the provided blue cable. Check for a link light on your port.
-4. **Cable Management:** Route cables so they don't block the aisle or your mousepad.
+Open [www.ctrl-alt-gg.hu](https://www.ctrl-alt-gg.hu/) on that PC. On the venue network you'll see **Spawn**, the LAN start page. On mobile data you'll see the public website. If you see that on your PC too, [check your connection]({{< relref "/network/network-troubleshooting.md" >}}).
 
-## 30-45 Minutes: Boot & Connect
+## Which button do I need? {#spawn}
 
-1. **Power On:** Boot up your machine.
-2. **DHCP Check:** Make sure your network adapter is set to Automatic IP.
-3. **Portal:** Open [spawn.ctrl-alt-gg.hu](https://spawn.ctrl-alt-gg.hu). If it loads, you're online.
-4. **Launchers:** Open Steam/Battle.net. Let them update (they should pull from our local cache).
+- **Serverlist** has the addresses for [game servers]({{< relref "/network/cant-see-the-server.md#missing" >}}) and [TeamSpeak]({{< relref "/software/voice-chat-setup.md" >}}).
+- Use **Lobby** to [enter a tournament]({{< relref "tournaments.md" >}}) and **Bracket** to [check matches and results]({{< relref "/software/follow-tournament.md" >}}).
+- Open **Streams** to [watch a game]({{< relref "/software/watch-stream.md" >}}) or **Filehost** to [download shared files]({{< relref "/software/file-sharing.md#filehost" >}}).
+- **Homepage** takes you to the public website.
 
-## 45-60 Minutes: Life Support
+## Looking for people to play with? {#play}
 
-1. **Hydration:** Fill your water bottle.
-2. **Food Plan:** Know where the food area is and when you're eating.
-3. **Toilet Run:** You won't want to move once the gaming starts.
+- [Join a casual game or start your own.]({{< relref "/software/join-game.md" >}})
+- [Find a tournament team or recruit another player.]({{< relref "find-a-team.md" >}})
 
-## 60+ Minutes: Game Time
+## Getting your PC to the LAN {#parking}
 
-- Join a server.
-- Jump in Discord.
-- Play.
+**Driving?** Check the organisers' latest announcement for this LAN. If you're unsure which entrance to unload at or where to park, [ask before you set off]({{< relref "/help" >}}).
+
+**Need a lift?** Post in **#general** on Discord. Say which area you're coming from and whether you'll have a monitor as well as a PC. Arrange the exact pick-up point by private message and agree when you're heading home.

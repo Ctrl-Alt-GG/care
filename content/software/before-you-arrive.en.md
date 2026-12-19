@@ -1,33 +1,33 @@
 ---
-title: "Before You Arrive"
-date: 2026-02-27T10:00:00+01:00
-description: "Five minutes of prep beats an hour of updates at the venue."
-draft: false
+title: "What should I download before the LAN?"
+linkTitle: "Games, updates and sign-ins"
+description: "Install the games you plan to play and try joining a match before you pack up your PC."
+weight: 10
+aliases:
+  - /software/os-specific-notes/
+  - /wellness/surviving-the-weekend/
+  - /wellness/food-and-drink/
 ---
 
-There will be internet access, but you'll have a much better start if you prep at home.
+Pick a title from the [game list](https://www.ctrl-alt-gg.hu/en/program/) to open its store page or website. If there are several editions, ask in **#general** on Discord which one everyone's playing before you download it.
 
-## The night before
+## Try a match on the PC you're bringing
 
-{{< callout type="tip" >}}
-**Do these before you leave home:**
+1. Update your operating system and game launchers. Download the games, maps and mods you need. If the tournament rules specify a version, install that one.
+2. Sign in and try joining a match. Some games download more files or ask you to set up a separate account the first time you play.
+3. For voice chat, [install the TeamSpeak 3 client and test your mic]({{< relref "voice-chat-setup.md#mic" >}}).
 
-- **Update your OS** (Windows Update, distro updates, etc.)
-- **Update your launchers** (Steam, Battle.net, Epic) and make sure you can log in
-- **Download and update the games** you actually plan to play
-- **Free up disk space** (patches are large and failures are annoying)
-- If you use **VPNs, "network optimizers", or custom DNS**, turn them off or be ready to disable them on-site
-{{< /callout >}}
+If a game won't launch, [check its files]({{< relref "game-launcher-fixes.md" >}}).
 
-## Quick sanity checks
+## Before you leave
 
-- Plug in Ethernet and confirm your adapter/port works
-- Make sure your network is set to **Automatic (DHCP)**
+- [Save your ticket]({{< relref "/logistics/tickets-and-registration.md" >}}) on your phone. Check the venue and start time.
+- Check the [packing list]({{< relref "/hardware/what-to-bring.md" >}}). If you need a USB Ethernet adapter, try it at home first.
+- [Need a lift or somewhere to unload your PC?]({{< relref "/logistics/first-hour-timeline.md#parking" >}})
+- [Food and overnight stays at the next LAN](https://www.ctrl-alt-gg.hu/en/qa/)
 
-## Tickets
+## Already at the LAN?
 
-- On the lobby portal, confirm your ticket is **valid**: [lobby.ctrl-alt-gg.hu](https://lobby.ctrl-alt-gg.hu/)
-- Keep your ticket barcode ready (phone display or printed screenshot).
-- Full guide: [Tickets & Registration](/logistics/tickets-and-registration/).
+The **LAN server** label on the game list tells you which games we plan to host. [Open Serverlist to see what's running and how to join]({{< relref "join-game.md#server" >}}).
 
-Need a packing list? See [What to Bring](/hardware/what-to-bring/).
+Still need to download something? [Check when to use your launcher and when to use Filehost]({{< relref "file-sharing.md" >}}).

@@ -1,0 +1,175 @@
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { dirname, join, sep } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
+import { parse as parseHTML } from 'parse5';
+import { parse as parseYAML } from 'yaml';
+
+const read = file => readFileSync(file, 'utf8');
+const files = dir => readdirSync(dir, { recursive: true })
+  .filter(path => statSync(join(dir, path)).isFile())
+  .map(path => path.replaceAll(sep, '/'));
+const errors = [];
+const fail = (file, message) => errors.push(file + ': ' + message);
+const output = new Set(files('public'));
+const pages = new Map();
+const sectionGuides = new Map();
+const aliases = new Map();
+const weights = new Map();
+
+// Compare the source too. Drafts never appear in the production HTML.
+function frontMatter(file) {
+  const match = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(read(file));
+  if (!match) throw new Error(file + ': expected YAML front matter');
+  const data = parseYAML(match[1]);
+  if (!data.title?.trim()) fail(file, 'missing title');
+  if (!data.description?.trim() || [...data.description].length > 160) fail(file, 'expected a description of 1 to 160 characters');
+  if (!Number.isInteger(data.weight)) fail(file, 'missing integer weight');
+  return data;
+}
+
+const sources = new Set(files('content').filter(path => path.endsWith('.md')));
+for (const path of new Set([...sources].map(path => path.replace(/\.en\.md$/, '.md')))) {
+  const en = path.replace(/\.md$/, '.en.md');
+  if (!sources.has(path) || !sources.has(en)) {
+    fail('content', 'missing ' + (sources.has(path) ? en : path));
+    continue;
+  }
+  const huData = frontMatter('content/' + path);
+  const enData = frontMatter('content/' + en);
+  for (const key of ['weight', 'date', 'draft', 'slug', 'aliases']) {
+    if (!isDeepStrictEqual(huData[key], enData[key])) fail(path, key + ' differs from ' + en);
+  }
+  const index = path.endsWith('_index.md');
+  const key = (index ? 'indexes' : dirname(path)) + '/' + huData.weight;
+  if (weights.has(key)) fail(path, 'weight also used by ' + weights.get(key));
+  weights.set(key, path);
+
+  const route = path.replace(/_index\.md$/, '').replace(/\.md$/, '/');
+  for (const prefix of ['', 'en/']) {
+    const file = prefix + route + 'index.html';
+    if (huData.draft) {
+      if (output.has(file)) fail(file, 'published draft');
+      continue;
+    }
+    if (!output.has(file)) fail(path, 'missing public/' + file);
+    pages.set(file, '/' + (prefix ? '' : 'en/') + route);
+    if (!index) {
+      const section = prefix + dirname(path) + '/index.html';
+      if (!sectionGuides.has(section)) sectionGuides.set(section, []);
+      sectionGuides.get(section).push('/' + prefix + route);
+    }
+    for (const old of huData.aliases ?? []) {
+      if (!old.startsWith('/') || old.startsWith('/en/') || !old.endsWith('/')) fail(path, 'invalid alias ' + old);
+      const aliasFile = prefix + old.slice(1) + 'index.html';
+      if (aliases.has(aliasFile)) fail(path, 'duplicate alias ' + old);
+      aliases.set(aliasFile, '/' + prefix + route);
+    }
+  }
+}
+
+// The translation tables contain one string per key. Hugo also treats missing
+// translations in rendered templates as build errors.
+function keys(lang) {
+  const entries = read('i18n/' + lang + '.toml').matchAll(/^([\w-]+)\s*=\s*"(.+)"/gm);
+  return new Set(Array.from(entries, match => match[1]));
+}
+const hu = keys('hu');
+const en = keys('en');
+for (const key of new Set([...hu, ...en])) {
+  if (!hu.has(key) || !en.has(key)) fail('i18n', 'missing translation for ' + key);
+}
+
+const errorPages = new Set(['404.html', 'en/404.html']);
+for (const file of [...errorPages, 'favicon.svg', 'staticwebapp.config.json']) {
+  if (!output.has(file)) fail('public', 'missing ' + file);
+}
+if (output.has('staticwebapp.config.json')) {
+  const config = JSON.parse(read('public/staticwebapp.config.json'));
+  if (config.responseOverrides?.['404']?.rewrite !== '/404.html') fail('staticwebapp.config.json', 'missing 404 rewrite');
+}
+
+function* elements(node, inMain = false) {
+  if (node.tagName === 'main') inMain = true;
+  if (node.tagName) yield [node.tagName, Object.fromEntries(node.attrs.map(a => [a.name, a.value])), inMain];
+  for (const child of node.childNodes ?? []) yield* elements(child, inMain);
+}
+
+const ids = new Map();
+const links = [];
+const base = new URL(/^baseURL\s*=\s*['"]([^'"]+)/m.exec(read('hugo.toml'))[1]);
+for (const file of output) {
+  if (!file.endsWith('.html')) continue;
+  const targets = new Set();
+  ids.set(file, targets);
+  const anchors = new Set();
+  const resources = new Set();
+  let languageSwitch, refresh;
+  let hasContent = false;
+  for (const [tag, attr, inMain] of elements(parseHTML(read('public/' + file)))) {
+    if (inMain && (tag === 'p' || tag === 'li')) hasContent = true;
+    if (attr.id) {
+      if (targets.has(attr.id)) fail(file, 'duplicate id ' + attr.id);
+      targets.add(attr.id);
+    }
+    if (tag === 'a') {
+      anchors.add(attr.href);
+      if (attr.hreflang) languageSwitch = attr.href;
+      links.push([file, attr.href, tag, attr.hreflang]);
+    }
+    if (tag === 'meta' && attr['http-equiv'] === 'refresh') refresh = attr.content;
+    if (tag === 'img' && !attr.alt?.trim()) fail(file, 'missing alt for ' + attr.src);
+    if (tag === 'link' && ['stylesheet', 'icon'].includes(attr.rel)) {
+      resources.add(attr.rel);
+      links.push([file, attr.href, tag]);
+    }
+    if (tag === 'img' || tag === 'script') links.push([file, attr.src, tag]);
+  }
+  if (pages.has(file) || errorPages.has(file)) {
+    for (const rel of ['stylesheet', 'icon']) {
+      if (!resources.has(rel)) fail(file, 'missing ' + rel + ' link');
+    }
+  }
+  for (const guide of sectionGuides.get(file) ?? []) {
+    if (!anchors.has(guide)) fail(file, 'missing guide link ' + guide);
+  }
+  if (errorPages.has(file) && (!anchors.has('/') || !anchors.has('/en/'))) fail(file, 'link to both home pages');
+  if (pages.has(file) && !hasContent) fail(file, 'no paragraphs or list items in main');
+  if (pages.has(file) && languageSwitch !== pages.get(file)) fail(file, 'expected language switch to ' + pages.get(file));
+  if (refresh && pages.has(file)) fail(file, 'a page was replaced by a redirect');
+  if (aliases.has(file) && refresh !== '0; url=' + aliases.get(file)) fail(file, 'expected redirect to ' + aliases.get(file));
+}
+for (const file of aliases.keys()) {
+  if (!output.has(file)) fail('public', 'missing old URL ' + file);
+}
+
+for (const [file, href, tag, switchLanguage] of links) {
+  if (!href) {
+    fail(file, 'missing URL on ' + tag);
+    continue;
+  }
+  try {
+    const url = new URL(href, new URL(file, base));
+    if (url.origin !== base.origin) {
+      if (tag !== 'a' || !['https:', 'mailto:', 'tel:'].includes(url.protocol)) fail(file, 'unexpected external resource ' + href);
+      continue;
+    }
+    if (href.startsWith('//') || href.startsWith(base.origin)) fail(file, 'use a host-relative URL for ' + href);
+    const path = decodeURIComponent(url.pathname.slice(1));
+    const target = path.endsWith('/') || !path ? path + 'index.html' : path;
+    if (!output.has(target)) fail(file, 'missing target ' + href);
+    else if (url.hash && !ids.get(target)?.has(decodeURIComponent(url.hash.slice(1)))) fail(file, 'missing fragment ' + href);
+    if (aliases.has(target)) fail(file, 'link directly to ' + aliases.get(target) + ' instead of ' + href);
+    if (pages.has(file) && pages.has(target) && !switchLanguage && file.startsWith('en/') !== target.startsWith('en/')) {
+      fail(file, 'link changes language: ' + href);
+    }
+  } catch {
+    fail(file, 'invalid URL ' + href);
+  }
+}
+
+if (errors.length) {
+  console.error(errors.join('\n'));
+  process.exitCode = 1;
+} else {
+  console.log('Checked %d translated page pairs, %d old URLs and %d rendered links and assets.', pages.size / 2, aliases.size, links.length);
+}

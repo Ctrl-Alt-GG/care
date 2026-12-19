@@ -1,34 +1,20 @@
 ---
-title: "Emergency & Safety"
-date: 2026-02-27T10:00:00+01:00
-description: "First aid, fire safety, and reporting serious issues."
-draft: false
+title: "Emergency calls and reporting harassment"
+linkTitle: "Emergency calls and reporting harassment"
+description: "Call 112 in an emergency or speak to an organiser privately about harassment."
+weight: 10
+aliases:
+  - /wellness/being-a-decent-human/
 ---
 
-Know this before you need it.
+**If someone is seriously injured or in immediate danger, call [112](tel:112).** Ask someone nearby to alert an organiser while you call.
 
-## Medical Emergency
+- Give the address and your location inside the building. If you don't know the address, ask someone to get it from staff while you're on the phone.
+- Say what happened, how many people are hurt, how serious their injuries are and whether anyone is still in danger.
+- Give your name and phone number. Follow the operator's instructions.
 
-- **Minor (cuts, headaches):** Go to the Organizer Desk. We have a basic First Aid kit.
-- **Major (collapse, seizure, severe injury):**
-  1. Call **112** (Emergency Services) immediately.
-  2. Shout for "MEDIC" or "STAFF".
-  3. Clear the area around the person.
+## If someone harasses or threatens you {#private}
 
-## Fire
+Look for someone in a STAFF shirt and ask to speak in private. Bring someone you trust if you like.
 
-- If the alarm sounds, **leave immediately**.
-- Do not try to save your PC. It's replaceable. You're not.
-- Gather at the designated assembly point outside.
-
-## Harassment / Safety Concerns
-
-- If someone is making you feel unsafe or uncomfortable:
-  - Come to the Organizer Desk immediately.
-  - Ask to speak to a lead organizer privately.
-  - We take this seriously and will handle it discreetly.
-
-## Lost & Found
-
-- Found something? Bring it to the Organizer Desk.
-- Lost something? Check the Organizer Desk.
+You don't have to confront the person first or post about it on Discord.

@@ -2,27 +2,27 @@
   "name": "cag-care",
   "version": "1.0.0",
   "private": true,
-  "description": "Ctrl-Alt-GG Care — support and care hub for the Ctrl-Alt-GG LAN community.",
+  "description": "Hungarian and English help for the Ctrl-Alt-GG LAN.",
   "author": "Ctrl-Alt-GG",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "dev:css": "tailwindcss -i ./assets/css/main.css -o ./assets/css/compiled/main.css --watch",
-    "dev:hugo": "hugo server --bind 0.0.0.0",
-    "dev": "npm run build:css && (npm run dev:css & npm run dev:hugo)",
-    "build:css": "tailwindcss -i ./assets/css/main.css -o ./assets/css/compiled/main.css",
-    "build:hugo": "hugo",
-    "build": "npm run build:css && npm run build:hugo"
+    "dev": "hugo server --bind 0.0.0.0",
+    "build": "hugo --environment production --minify --cleanDestinationDir --printI18nWarnings --printPathWarnings --panicOnWarning",
+    "check": "node scripts/check-site.mjs",
+    "check:all": "npm run build && npm run check"
   },
   "keywords": [
     "hugo",
     "tailwindcss"
   ],
   "devDependencies": {
-    "@tailwindcss/cli": "^4.2.2",
-    "@tailwindcss/typography": "^0.5.19",
-    "tailwindcss": "^4.2.2"
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
+    "parse5": "^8.1.1",
+    "tailwindcss": "^4.3.5",
+    "yaml": "^2.9.1"
   }
 }

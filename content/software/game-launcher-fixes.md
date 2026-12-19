@@ -1,88 +1,30 @@
 ---
-title: "Játék indító javítások"
-date: 2026-02-27T10:00:00+01:00
-description: "Steam/EGS/GOG: gyorsítótár törlés, fájlok ellenőrzése, offline telepítés."
-draft: false
-still_stuck: true
+title: "Nem indul vagy nem frissül a játék"
+description: "Így ellenőrizheted a játék fájljait a Steamben, az Epic Gamesben, a Battle.neten és a GOG Galaxyban."
+weight: 20
 ---
 
+Ha egy meccshez csatlakoznál, de a játék másik verziót vagy modot kér, [előbb egyeztess a többiekkel]({{< relref "/network/cant-see-the-server.md#rejected" >}}).
 
-A Steam nem indul? A Battle.net beragadt? Próbáld ezeket.
+## Rákattintok az indításra, de nem történik semmi
 
-Először nézd meg az **[Ismert hibák](/help/known-issues/)** listát.
+Nézd meg, befejeződött-e a frissítés. Ha igen, újratelepítés előtt ellenőrizd a játék fájljait.
 
-| Launcher | Probléma | Ugrás |
-|----------|----------|-------|
-| Steam | Nem indul | [Steam — Nem indul](#steam) |
-| Steam | Játék nem frissül/sérült | [Steam — Frissítés/ellenőrzés](#steam) |
-| Epic Games Store | Nem indul | [Epic — Nem indul](#epic-games-store) |
-| Epic Games Store | Játék nem ellenőrizhető | [Epic — Ellenőrzés](#epic-games-store) |
-| Battle.net | Nem indul | [Battle.net — Nem indul](#battlenet) |
-| Battle.net | Scan and Repair | [Battle.net — Scan and Repair](#battlenet) |
-| GOG Galaxy | Ellenőrzés/javítás | [GOG Galaxy](#gog-galaxy) |
-| Bármelyik | Összeomlik indításkor | [A játék összeomlik indításkor](#a-jatek-osszeomlik-inditaskor) |
+- A [Steam](https://help.steampowered.com/hu/faqs/view/0C48-FCBD-DA71-93EB) könyvtárában kattints jobb gombbal a játékra, majd válaszd a **Tulajdonságok > Telepített fájlok > Játékfájlok épségének ellenőrzése** lehetőséget.
+- Az [Epic Games](https://www.epicgames.com/help/c-32735058/c-36403860/a17813569?lang=en-US) könyvtárában kattints a játék melletti három pontra, majd válaszd a **Manage > Verify** menüpontot.
+- A **Battle.net** kliensben a **Play** melletti fogaskerékre, majd a **Scan and Repair** gombra kattints.
+- A [GOG Galaxy](https://support.gog.com/hc/en-us/articles/360003930017-My-game-data-is-corrupt-How-can-I-repair-my-game) ablakában a **Play** melletti menüből válaszd a **Manage Installation > Verify / Repair** lehetőséget.
 
-## Steam
+Ha az ellenőrzés és a javítás is kész, indítsd el újra a játékot.
 
-### Nem indul
-1. Lődd ki az összes `steam.exe` folyamatot a Feladatkezelőben.
-2. Indítsd újra.
-3. Ha még mindig rossz: töröld a `%localappdata%\Steam\htmlcache` és `%localappdata%\Steam\browser` mappákat.
+## Megállt a letöltés {#download}
 
-### Játék nem frissül / sérült
-**Letöltési gyorsítótár törlése:**
-1. Steam > Settings > Downloads.
-2. Kattints a **Clear Download Cache** gombra.
-3. A Steam újraindul, és újra be kell jelentkezned.
+Nézd meg a letöltési sort. Amíg a kliens kicsomagolja, telepíti vagy ellenőrzi a fájlokat, a letöltés szünetelhet. Várd meg, amíg végez.
 
-### Gyorsítótár törlés / javítás
-**Fájlok ellenőrzése (Verify Integrity):**
-1. Jobb klikk a játékra a könyvtárban > Properties.
-2. Installed Files fül.
-3. Kattints a **Verify integrity of game files** gombra.
+Ha több játékhoz is van frissítés, csak azt töltsd le, amivel most játszotok. A többit szüneteltesd. Nézd meg, van-e elég hely azon a meghajtón, ahová telepítesz.
 
-**Könyvtár javítása:**
-1. Steam > Settings > Storage.
-2. Válaszd ki a meghajtót, kattints a három pontra (...) > Repair Library.
+A LAN-on hagyd [automatikus beállításon a DNS-t]({{< relref "/network/network-troubleshooting.md#dns" >}}), hogy a kliens a helyben tárolt fájlokat is elérje.
 
-## Epic Games Store
+## Nem tudok belépni
 
-### Nem indul
-1. Lődd ki az `EpicGamesLauncher.exe` és `EpicWebHelper.exe` folyamatokat.
-2. Nyomd meg a `Win + R` gombot, írd be: `%localappdata%`.
-3. Töröld az `EpicGamesLauncher\Saved\webcache` mappát.
-4. Indítsd újra.
-
-### Játék nem frissül / sérült
-**Fájlok ellenőrzése:**
-1. Library.
-2. Kattints a három pontra a játék alatt.
-3. Manage > **Verify**.
-
-## Battle.net
-
-### Nem indul
-1. Lődd ki az `Agent.exe` és `Battle.net.exe` folyamatokat.
-2. Nyomd meg a `Win + R` gombot, írd be: `%programdata%`.
-3. Töröld a `Battle.net` és `Blizzard Entertainment` mappákat.
-4. Indítsd újra.
-
-### Játék nem frissül / sérült
-**Scan and Repair:**
-1. Válaszd ki a játékot.
-2. Kattints a fogaskerék ikonra (Options) a Play gomb mellett.
-3. Válaszd a **Scan and Repair** opciót.
-
-## GOG Galaxy
-
-**Verify / Repair:**
-1. Jobb klikk a játékra > Manage installation > **Verify / Repair**.
-
-## A játék összeomlik indításkor
-
-Ha azonnal bezáródik:
-1. **Fájlok ellenőrzése** (lásd fent).
-2. **Antivírus:** Nézd meg, nem tette-e karanténba az .exe-t.
-3. **Futtatás rendszergazdaként:** Jobb klikk az .exe-re > Run as administrator.
-4. **Visual C++:** Telepítsd a Redistributable csomagokat (általában a játék mappájában `_CommonRedist` alatt, vagy töltsd le a fájlszerverről).
-5. **Ablakos mód:** Adj hozzá `-windowed` kapcsolót az indítási opciókhoz.
+Nézd meg a telefonodon, kér-e a kliens jóváhagyást a belépéshez. Ha a böngészőben sem jönnek be az oldalak, [ellenőrizd a kapcsolatot]({{< relref "/network/network-troubleshooting.md" >}}).

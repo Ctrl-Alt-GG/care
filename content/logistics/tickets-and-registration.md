@@ -1,36 +1,24 @@
 ---
-title: "Jegyek és regisztráció"
-date: 2026-02-27T10:00:00+01:00
-description: "Így intézd a jegyet, fizetést és belépést fennakadás nélkül."
-draft: false
+title: "Hol találom a jegyem?"
+linkTitle: "Jegyvásárlás és vonalkód"
+description: "A Lobbyban a Jegy oldalon vehetsz jegyet, és itt találod a belépéshez szükséges vonalkódot is."
+weight: 10
 ---
 
-Ha biztosra akarsz menni, a jegyet és a regisztrációt intézd el minél hamarabb.
+Lépj be a Lobbyba, és nyisd meg a [Jegy](https://lobby.ctrl-alt-gg.hu/ticket/) oldalt. Ha még nincs fiókod, [előbb regisztrálj]({{< relref "/lobby/register.md" >}}).
 
-## Hol intézd
+## Még nincs jegyem
 
-- A legtöbb teendőt a lobby oldalon találod: [lobby.ctrl-alt-gg.hu](https://lobby.ctrl-alt-gg.hu/)
-- Itt tudsz regisztrálni, fizetni, és ellenőrizni az aktuális státuszodat.
-- A pontos határidőket mindig az aktuális esemény bejelentéseiben közöljük.
+Kattints a **Jegyvásárlás a következő eseményre** gombra. A fizetési adatokat a megnyíló oldalon találod. Ha kérdésed van a fizetéssel kapcsolatban, [írj a szervezőknek](https://www.ctrl-alt-gg.hu/aboutus/).
 
-## Indulás előtti ellenőrzés
+**Nem látod a gombot?** A [Lobby főoldalán](https://lobby.ctrl-alt-gg.hu/) a **Jegyvásárlás** alatt nézd meg, lehet-e már jegyet venni. Ha a fizetési adatokat látod, már elkezdted a vásárlást.
 
-Mielőtt elindulsz:
+[Már fizettem, de nincs vonalkódom]({{< relref "/lobby/no-barcode.md" >}})
 
-- Győződj meg róla, hogy a jegyed **érvényes**.
-- Nézd meg, hogy minden fizetésed rendezett-e.
-- Ha valami nem stimmel, jelezd időben Discordon vagy a szervezőknek.
+## Mit mutassak a bejáratnál? {#door}
 
-## Belépés a helyszínen
+Keresd a vonalkód alatt az **ÉRVÉNYES** feliratot. Mentsd el képernyőképként **az egész jegyet**, vagy nyomtasd ki. Rajta van a helyszín és az időpont is. [A bejáratnál]({{< relref "first-hour-timeline.md" >}}) így net nélkül is meg tudod mutatni a vonalkódot.
 
-- Érkezéskor be kell mutatnod a jegyed vonalkódját.
-- Ezt megmutathatod telefonról, de nyomtatott screenshotot is elfogadunk.
-- Érdemes offline is elmenteni, hogy gyengébb netnél se legyen gond.
+{{< lobby-screen name="valid" alt="Az érvényes jegyen zölddel szerepel az ÉRVÉNYES felirat." >}}
 
-## Jegy és versenyek
-
-- Versenyen csak érvényes jeggyel lehet indulni.
-- Ha csapatos versenyre jelentkeztek, minden csapattagnak rendezett jeggyel kell rendelkeznie.
-
-Ha érdekel a folyamat, olvasd el ezt is: [Versenyek](/logistics/tournaments/).
-Általános indulás előtti listához pedig: [Érkezés előtti teendők](/software/before-you-arrive/).
+**BECSEKKOLVA** azt jelenti, hogy a jegyedet már beolvasták. Ha még nem mentél be, szólj a bejáratnál egy STAFF pólós szervezőnek.

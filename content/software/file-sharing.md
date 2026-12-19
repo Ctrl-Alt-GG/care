@@ -1,53 +1,26 @@
 ---
-title: "Fájlmegosztás a LAN-on"
-date: 2026-02-27T10:00:00+01:00
-description: "Játékfájlokat ossz meg, ne vírusokat. A szabályok."
-draft: false
+title: "Honnan töltsem le a játékot?"
+linkTitle: "Játékletöltés és Filehost"
+description: "A játékot a saját klienséből telepítsd, a szervezők által megosztott fájlokat pedig a Filehoston keresd."
+weight: 50
+aliases:
+  - /software/local-downloads/
 ---
 
-A nagy fájlok LAN-on való megosztása gyors, és kíméli az internet sávszélességét.
+A játékot a saját klienséből telepítsd vagy frissítsd, például a Steam könyvtárából. A LAN-on csak azt a játékot töltsd le, amivel most játszotok. A többi letöltést szüneteltesd.
 
-## Ctrl-Alt-GG Filehost
+## Hogyan használhatom a helyi gyorsítótárat? {#cache}
 
-A rendezvény saját fájlmegosztója a [filehost.ctrl-alt-gg.hu](https://filehost.ctrl-alt-gg.hu/) címen érhető el böngészőből és SMB-n keresztül is.
+Hagyd [automatikus beállításon a DNS-t]({{< relref "/network/network-troubleshooting.md#dns" >}}). A helyi gyorsítótár csak bizonyos letöltéseknél működik. Ami már megvan benne, azt a kliens automatikusan onnan tölti le, a többit a netről.
 
-**Belépési adatok:**
+[Megállt a letöltés?]({{< relref "game-launcher-fixes.md#download" >}})
 
-- **Felhasználónév:** `lanshare`
-- **Jelszó:** `lanshare`
+## Hogyan töltsek le egy fájlt a Filehostról? {#filehost}
 
-### Böngészőből
+A gépeden nyisd meg a [www.ctrl-alt-gg.hu](https://www.ctrl-alt-gg.hu/) oldalt. A LAN-on itt a **Spawn** nyílik meg. Kattints a [Filehost](https://filehost.ctrl-alt-gg.hu/) gombra. A Filehostot csak a helyszíni hálózatról éred el.
 
-Nyisd meg a [filehost.ctrl-alt-gg.hu](https://filehost.ctrl-alt-gg.hu/) oldalt, majd jelentkezz be a fenti adatokkal.
+Nézd meg azt a mappát, amit a szervezők megadtak. Ha nem találod a fájlt, vagy az oldal jelszót kér, [mondd el egy szervezőnek, mit keresel]({{< relref "/help" >}}).
 
-### SMB-n keresztül
+## Nem nyílik meg a Filehost
 
-Windowsban a Fájlkezelő címsorába írd be:
-
-```text
-\\filehost.ctrl-alt-gg.hu
-```
-
-Amikor a rendszer kéri, add meg a `lanshare` felhasználónevet és jelszót. Ha meghajtóként szeretnéd használni, a **This PC > Map network drive** lehetőségnél ugyanezt az SMB-címet add meg.
-
-Ne használd ezeket az adatokat más szolgáltatásban, és ne tölts fel személyes vagy bizalmas fájlokat közös tárhelyre.
-
-## Engedélyezett eszközök
-
-- **DC++ (Direct Connect):** Ha fut hub, használd azt.
-- **Windows fájlmegosztás (SMB):** Kis csoportoknak kiváló.
-- **USB meghajtók:** A klasszikus „sneakernet", megbízható.
-
-## Szabályok
-
-1. **Nincs warez:** Feltört játékokat, filmeket vagy szoftvert ne ossz meg.
-2. **Vírusellenőrzés:** Ne te fertőzd le az egész sort.
-3. **Sávszél tisztelet:** Ne terheld túl a switch uplinket 10 párhuzamos átvitellel.
-
-## Windows megosztás röviden
-
-1. Jobb klikk a mappán > Tulajdonságok > Megosztás.
-2. Kattints a **Megosztás...** gombra.
-3. Válaszd: **Everyone** > Add > Read (vagy Read/Write).
-4. Kattints: **Share**.
-5. Mondd meg a barátodnak a gépnevet vagy IP-címet (`\GépNév`).
+Próbáld megnyitni a [szerverlistát](https://servers.ctrl-alt-gg.hu/) ugyanazon a gépen. Ha az sem jön be, [ellenőrizd a kapcsolatot]({{< relref "/network/network-troubleshooting.md" >}}). Ha csak a Filehost nem működik, küldd el a hibaüzenetet a **#support** csatornára.

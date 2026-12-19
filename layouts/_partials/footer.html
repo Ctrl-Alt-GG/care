@@ -1,0 +1,9 @@
+<footer class="border-t border-zinc-200 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-300">
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6">
+    <a href="{{ site.Home.RelPermalink }}" class="font-bold hover:underline">{{ site.Title }}</a>
+    {{ if and (not .IsHome) (ne .Section "help") }}
+      <a href="{{ relref . "/help" }}" class="underline underline-offset-4">{{ i18n "contact" }}</a>
+    {{ end }}
+    <a href="https://www.ctrl-alt-gg.hu{{ site.Home.RelPermalink }}" class="underline underline-offset-4">{{ i18n "community" }}</a>
+  </div>
+</footer>

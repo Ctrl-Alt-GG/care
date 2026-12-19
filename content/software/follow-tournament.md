@@ -1,35 +1,24 @@
 ---
-title: "Mikor játszom, és hol látom az eredményeket?"
-description: "Meccsidőpontok, eredmények, versenyág és tabella megnyitása a Bracketben játékosként vagy nézőként."
-weight: 110
+title: "Mikor és ki ellen játszunk?"
+linkTitle: "Meccsek és eredmények a Bracketben"
+description: "A Bracketben csapatnév vagy játékosnév alapján találod meg a következő meccseteket és az eredményeket."
+weight: 60
 ---
 
-## Keresd meg a meccsedet
+A [Bracketben](https://bracket.ctrl-alt-gg.hu/) kattints a verseny melletti **Részletek** gombra. Ha még nevezni szeretnétek, azt [a Lobbyban tudjátok megtenni]({{< relref "/logistics/tournaments.md" >}}).
 
-1. Nyisd meg a [Bracket](https://bracket.ctrl-alt-gg.hu) kezdőlapját, és keresd meg a versenyt. Bejelentkezés nélkül a nyitott versenyek listáját látod.
-2. A verseny kártyáján kattints a **Schedule** gombra. Keresd a csapatod nevét, az ellenfelet, az időpontot és a **court** beosztást. A court a versenyben használt pályát vagy játékállomást jelöli; a konkrét helyet a szervezőkkel egyeztesd.
-3. A verseny **Overview** lapján a **Playing now** és **Coming up next** részek mutatják az éppen futó és a következő meccseket.
-4. Ha a meccsed még nincs időponthoz vagy pályához rendelve, egyeztess a szervezőkkel. Az üres menetrend nem feltétlenül jelenti a nevezésed hiányát: lehet, hogy még nem készült el a sorsolás vagy az időbeosztás.
+## Hol a csapatom?
 
-Indulás előtt ellenőrizd újra az időpontot, mert csúszás esetén módosulhat. A Bracket beosztást mutat, nem csatlakoztat automatikusan a játék szerveréhez.
+- **Tudod a csapat nevét?** Az **Áttekintés** oldalon a **Keresd meg a csapatodat** felirat alatt válaszd ki a listából.
+- **Csak egy játékos nevét tudod?** A **Csapatok** oldalon keress rá a nevére. Nyisd meg a csapat adatlapját, és válaszd az **Ez az én csapatom** gombot.
+- **Másik csapatot látsz?** A böngésző megjegyzi a választásodat. Az **Áttekintés** oldalon kattints a **Másik csapat** gombra.
 
-![A Bracket Counter-Strike 2 versenykártyája a Schedule, Results és Public dashboard gombokkal.](/screenshots/bracket-tournaments.png "A Bracket nyilvános versenylistája 2026-09-09-én. A megjelenő versenyek és időpontok változhatnak.")
+A **Következő meccsetek** résznél látod az ellenfelet és a kezdést. Ha még nincs ellenfeletek, lehet, hogy egy másik meccs eredményére vártok.
 
-[Képernyőkép megnyitása teljes méretben](/screenshots/bracket-tournaments.png)
+**A sorsolás után sincs a csapatotok a listán?** Nézzétek meg a [Lobbyban](https://lobby.ctrl-alt-gg.hu/teams/), hogy elfogadták-e a nevezést. Ha igen, írjátok meg a szervezőnek a verseny és a csapat nevét. Ha közben [változott a névsor]({{< relref "/logistics/tournaments.md#roster" >}}), újra kell neveznetek.
 
-## Eredmények és továbbjutás
+## Meccs közben vagy után
 
-- **Results:** a rögzített meccseredmények. Ha a meccs már véget ért, de nem látszik eredmény, lehet, hogy a szervező még nem mentette el.
-- **Public dashboard > Bracket:** a versenyág, illetve a csoportok meccsei és állása. Kieséses szakaszban itt követheted a továbbjutást.
-- **Public dashboard > Standings:** a csapatok összesített győzelmei, döntetlenjei és vereségei. A továbbjutás részletes szabályait és a holtversenyeket a szervezőkkel tisztázd.
-- **Public dashboard > Courts:** pályánkénti meccsbeosztás.
+Ha ledob a szerver, rögtön szólj a meccs adminjának, vagy kérd meg rá egy csapattársadat.
 
-A **Public dashboard** csak megfelelően beállított és engedélyezett megosztás esetén érhető el. Ha nem látod, vagy a hivatkozás hibát ad, kérd el a helyes címet a szervezőktől. A **Schedule** és **Results** hivatkozásokat ettől függetlenül is érdemes ellenőrizni.
-
-## Kivetítőre szeretném tenni
-
-Nyisd meg az engedélyezett **Public dashboard** oldalt, majd válaszd a **Big screen** hivatkozást. A pályabeosztáshoz használd a **Courts** nézetet.
-
-## Hibás eredményt látok
-
-Jegyezd fel a verseny nevét, a két csapatot, a fordulót és a helyes eredményt, majd szólj a szervezőnek.
+Az eredményeket az **Összes meccs és játékos** alatt találod. Ha hibás a végeredmény, írd meg a szervezőnek a fordulót, a két csapat nevét és a helyes eredményt.

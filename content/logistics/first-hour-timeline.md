@@ -1,41 +1,36 @@
 ---
-title: "Az első óra: idővonal"
-date: 2026-02-27T10:00:00+01:00
-description: "Ne pánikolj. Kövess egy egyszerű tervet."
-draft: false
+title: "Mi hol van a LAN-on?"
+linkTitle: "Érkezés és a LAN kezdőlapja"
+description: "A bejáratnál mutasd meg a jegyedet, az asztalodnál pedig nyisd meg a LAN kezdőlapját a gépeden."
+weight: 20
+aliases:
+  - /logistics/getting-there/
 ---
 
-Az első óra meghatározza az egész hétvégét. Ha kapkodsz, utána csak hibákat javítasz.
+A helyszín és a kezdés időpontja rajta van a [jegyeden]({{< relref "tickets-and-registration.md#door" >}}). [Autóval jössz, vagy fuvart keresel a gépednek?]({{< relref "first-hour-timeline.md#parking" >}})
 
-## 0-15 perc: érkezés és kipakolás
+A bejáratnál mutasd meg a vonalkódot. Érkezési sorrendben választhatsz helyet. Ha egymás mellett szeretnétek ülni, érdemes együtt érkeznetek. Ha saját széket hoznál vagy több hely kell az asztalon, [egyeztess velünk előre]({{< relref "/hardware/what-to-bring.md" >}}).
 
-1. **Belépés:** Mutasd be a jegyed vonalkódját (telefonról vagy nyomtatott screenshotról), majd vedd át a karszalagot/jelvényt.
-2. **Helykeresés:** Érkezési sorrend alapján ülünk.
-3. **Felszerelés lerakása:** PC/monitor az asztalra, táskák az asztal alá.
-4. **Köszönés:** Mutatkozz be a szomszédoknak, 48 órán át mellettük ülsz.
+## Az asztalodnál
 
-## 15-30 perc: fizikai beállítás
+Dugd a gépedbe az asztalnál lévő hálózati kábelt. Ha nincs ott, szólj egy szervezőnek.
 
-1. **Áram:** Dugd be a PC-t és a monitort (max. 2 konnektor).
-2. **Perifériák:** Egér, billentyűzet, headset.
-3. **Hálózat:** Dugd be a kapott kék kábelt, és nézd meg, világít-e a linkfény.
-4. **Kábelrendezés:** Ne lógjon kábel a folyosóra vagy az egérpadra.
+A [www.ctrl-alt-gg.hu](https://www.ctrl-alt-gg.hu/) címen a helyszíni hálózatról a **Spawn**, a LAN kezdőlapja nyílik meg. Mobilnetről a rendezvény honlapját látod. Ha a gépeden is az jön be, [ellenőrizd a kapcsolatot]({{< relref "/network/network-troubleshooting.md" >}}).
 
-## 30-45 perc: boot és csatlakozás
+## Melyik gombra kattintsak? {#spawn}
 
-1. **Bekapcsolás:** Indítsd el a gépet.
-2. **DHCP ellenőrzés:** Az adapter legyen Automatikus IP módban.
-3. **Portál:** Nyisd meg: [spawn.ctrl-alt-gg.hu](https://spawn.ctrl-alt-gg.hu). Ha betölt, online vagy.
-4. **Launcherek:** Nyisd meg a Steam/Battle.net klienseket, hagyd frissülni (helyi cache-ből gyors lesz).
+- A **Serverlist** alatt találod a [játékszerverek]({{< relref "/network/cant-see-the-server.md#missing" >}}) és a [TeamSpeak]({{< relref "/software/voice-chat-setup.md" >}}) címét.
+- A **Lobby** gombra kattintva [nevezhettek a versenyre]({{< relref "tournaments.md" >}}), a **Bracket** oldalán pedig [a meccseket és az eredményeket]({{< relref "/software/follow-tournament.md" >}}) látjátok.
+- A **Streams** oldalon [élő adásokat nézhetsz]({{< relref "/software/watch-stream.md" >}}), a **Filehost** oldaláról pedig [letöltheted a megosztott fájlokat]({{< relref "/software/file-sharing.md#filehost" >}}).
+- A **Homepage** gombbal a rendezvény honlapjára jutsz.
 
-## 45-60 perc: alap túlélés
+## Kivel játszhatok? {#play}
 
-1. **Folyadék:** Tölts vizet a kulacsodba.
-2. **Evés terv:** Tudd, hol és mikor eszel.
-3. **WC kör:** Játék közben nem akarsz felállni.
+- [Beszállnék egy játékba, vagy indítanék egy meccset.]({{< relref "/software/join-game.md" >}})
+- [A versenyre keresek csapatot vagy még egy játékost.]({{< relref "find-a-team.md" >}})
 
-## 60+ perc: játékidő
+## Hogy viszem oda a gépemet? {#parking}
 
-- Lépj be egy szerverre.
-- Menj Discordra.
-- Játssz.
+**Autóval jössz?** Nézd meg a legutóbbi szervezői üzenetet az eseményről. Ha nem egyértelmű, melyik bejáratnál tudsz kipakolni vagy hol parkolhatsz, [kérdezz rá indulás előtt]({{< relref "/help" >}}).
+
+**Fuvart keresel?** Írd meg Discordon a **#general** csatornán, melyik környékről indulnál, és hogy a gép mellé monitort is hozol-e. A pontos címet privátban beszéljétek meg. Egyeztessétek azt is, mikor indultok haza.

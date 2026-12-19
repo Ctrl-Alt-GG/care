@@ -1,52 +1,25 @@
 ---
-title: "Voice Chat Setup"
-date: 2026-02-27T10:00:00+01:00
-description: "TeamSpeak for LAN, Discord for online. Push-to-talk is best practice."
-draft: false
+title: "Where's my team on TeamSpeak?"
+linkTitle: "TeamSpeak 3 and mic setup"
+description: "Compare the server address and channel name if you're connected to TeamSpeak 3 but can't find your teammates."
+weight: 40
 ---
 
-At the LAN, we use **TeamSpeak 3** for voice communication.
+1. Open [Spawn](https://www.ctrl-alt-gg.hu/) on your PC at the LAN and choose [Serverlist](https://servers.ctrl-alt-gg.hu/). Find TeamSpeak and copy the address under **Addresses**.
+2. In the **TeamSpeak 3** client, go to **Connections > Connect**. Paste the address, enter your nickname and select **Connect**.
+3. Ask your teammates which channel they're in and double-click its name.
 
-Why? Because it runs on the local network, has zero latency, and doesn't eat up internet bandwidth. Keep Discord for text chat and screen sharing.
+**Connected but can't see your teammates?** Compare the full server address, including the port. Different servers can have channels with the same name.
 
-## TeamSpeak 3 (Primary)
+## Test your mic at home {#mic}
 
-**Connection:**
-- **Address:** Find the address at [servers.ctrl-alt-gg.hu](https://servers.ctrl-alt-gg.hu).
-- **Password:** None (or check the projector)
+Select the **TeamSpeak 3** tab on the [downloads page](https://www.teamspeak.com/en/downloads/) and install the client.
 
-**Push-to-Talk Setup (Best Practice):**
-1. Tools > Options > Capture.
-2. Select: **Push-To-Talk**.
-3. Assign a key (e.g., mouse side button, V, Alt).
-4. Verify with "Begin Test".
+Choose your headset mic in your PC's sound settings. Say a few words and watch the input meter. If it moves, select the same mic in TeamSpeak under **Tools > Options > Capture**.
 
-**Volume Normalization:**
-If someone is too quiet or too loud:
-- Right-click their name > **Change Volume**.
+We recommend **Push-to-Talk** so your team doesn't hear everyone sitting near you. Pick a key you don't use in the game.
 
-## Discord (Online / Text)
+## We can't hear each other
 
-We use Discord primarily for **text communication**, announcements, and off-site chat.
-
-If you do use Discord for voice (not recommended during games due to lag):
-
-**Push-to-Talk Setup:**
-1. User Settings (gear icon) > Voice & Video.
-2. Input Mode: **Push to Talk**.
-
-**Noise Suppression:**
-- Enable **Krisp** noise suppression so the whole hall isn't broadcasted.
-
-## No sound / headset not detected?
-
-1. **Check Windows:** Right-click speaker icon > Sound settings > check Output device.
-2. **USB Headset:** Unplug, wait 5 seconds, replug.
-3. **In-game:** Check audio output device settings (many games default to "Default" which might be wrong).
-4. **Control Panel:** Press `Win + R`, type `mmsys.cpl`. Make sure your headset is set as Default Device.
-
-## General Etiquette
-
-- **Don't shout.** Your neighbor is sitting 50cm away from you.
-- **Use closed-back headphones.** Open-back headphones leak sound that your mic will pick up (echo).
-- **Mute yourself** when eating or coughing.
+- **They can't hear me.** If you're using Push-to-Talk, hold the key down while you speak. Check the mute controls on your headset and in TeamSpeak.
+- **I can hear the game but not my teammates.** Go to **Tools > Options > Playback** in TeamSpeak. Select your headphones and check the volume.

@@ -1,0 +1,23 @@
+<header class="border-t-4 border-t-brand-600 border-b border-b-zinc-200 bg-white dark:border-b-zinc-800 dark:bg-zinc-900">
+  <div class="relative mx-auto max-w-5xl px-4 sm:px-6">
+    <div class="flex min-h-15 items-center gap-2 pr-12 sm:min-h-18 lg:gap-3 lg:pr-0">
+      <a class="mr-auto flex items-center gap-2 text-base font-bold tracking-tight sm:text-lg" href="{{ site.Home.RelPermalink }}">
+        {{ partial "icon.html" (dict "name" "brand" "class" "h-6 w-auto sm:h-7") }}
+        {{ site.Title }}
+      </a>
+      <div class="hidden lg:block">{{ partial "menu.html" . }}</div>
+      {{ $page := cond (eq .Kind "404") site.Home . }}
+      {{ range $page.Translations }}
+        <a class="flex min-h-10 items-center px-2 text-sm font-bold text-brand-600 hover:underline dark:text-brand-300" href="{{ .RelPermalink }}" hreflang="{{ .Language.Name }}" lang="{{ .Language.Name }}" aria-label="{{ .Language.Label }}">{{ upper .Language.Name }}</a>
+      {{ end }}
+    </div>
+    <details class="lg:hidden">
+      <summary class="absolute top-2.5 right-4 flex size-10 cursor-pointer list-none items-center justify-center rounded-lg border border-zinc-300 sm:top-4 sm:right-6 dark:border-zinc-600" aria-label="{{ i18n "menu" }}">
+        {{ partial "icon.html" (dict "name" "menu" "class" "size-6") }}
+      </summary>
+      <div class="border-t border-zinc-200 py-2 dark:border-zinc-700">
+        {{ partial "menu.html" . }}
+      </div>
+    </details>
+  </div>
+</header>

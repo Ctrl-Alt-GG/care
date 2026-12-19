@@ -1,49 +1,32 @@
 ---
-title: "PC Won't Start"
-date: 2026-02-27T10:00:00+01:00
-description: "PSU LED check, reseat GPU/RAM, monitor 'no signal' fixes."
-draft: false
-still_stuck: true
+title: "My PC won't start or the screen stays blank"
+linkTitle: "Power, blank screens and overheating"
+description: "Check the power and display cables if your PC won't start, or the vents if it overheats during a game."
+weight: 10
+aliases:
+  - /hardware/overheating/
 ---
 
+If other people in your row have lost power too, tell an organiser which row you're in.
 
-Transport vibration often loosens components. Don't panic, it's probably just a loose cable.
+## Nothing happens when I press the power button
 
-First, check **[Known Issues](/help/known-issues/)**.
+Check for a loose power cable or laptop charger. On a desktop, look for a switch on the back of the power supply. **I** means on and **O** means off.
 
-**What do you see?** Find your symptom and jump to the relevant section.
+## The PC runs but the screen stays blank {#screen}
 
-| Symptom | Most likely cause | Go to |
-|---|---|---|
-| Nothing at all — no lights, no fans | PSU off or unplugged | [PSU](#1-power-supply-psu) |
-| Motherboard LED on, but no fans spin | Front-panel power button header | [PSU](#1-power-supply-psu) |
-| Fans spin, screen black / no signal | Monitor plugged into motherboard instead of GPU | [Monitor](#2-monitor-no-signal) |
-| Fans spin briefly, then stop (loop) | RAM not seated | [Reseating](#3-reseating-components) |
-| Beeps on startup | RAM (continuous) or GPU (1 long + 2 short) | [Reseating](#3-reseating-components) |
-| BIOS loads, Windows won't boot | Boot order or loose drive cable | [Power Supply](#1-power-supply-psu) section 3 |
+1. Use the buttons on the monitor to open its menu. If the menu doesn't appear, check the monitor's power cable.
+2. Check which input the display cable is plugged into and select it in the menu. **HDMI 1** and **HDMI 2** are separate inputs.
+3. Check the other end of the cable. If you have a separate graphics card, plug the monitor into that. The display ports next to the USB sockets are usually on the motherboard.
 
-## 1. Power Supply (PSU)
+If the screen goes blank only when a game starts, [try windowed mode]({{< relref "monitor-refresh-rate.md#game" >}}).
 
-- **Switch:** Check the switch on the back of your PSU. Is it set to "I"?
-- **Cable:** Push it in firmly. Try a different outlet (or ask your neighbor to test theirs).
-- **LED:** If the motherboard LED is on, it has power. If not, check the PSU or the cable.
+## My PC keeps restarting or opens the BIOS
 
-## 2. Monitor "No Signal"
+Show an organiser what's on screen before changing any settings.
 
-Fans are spinning, but the screen is black?
+## My PC overheats during a game {#heat}
 
-1. **Input:** Press the "Source" or "Input" button on your monitor. It might be waiting for HDMI while you are using DisplayPort.
-2. **Cable:** Unplug and replug both ends.
-3. **GPU:** Did you plug the monitor into the graphics card, or the motherboard? (Classic mistake.)
+If the fans speed up and the game slows down, quit the game. Check that the vents are clear, including the ones under your laptop.
 
-## 3. Reseating Components
-
-If the PC beeps or loops on startup:
-
-1. **Power off.** Unplug the power cable.
-2. **RAM:** Remove the memory sticks and snap them back in firmly. You must hear the click.
-3. **GPU:** Remove the graphics card and put it back. Check the PCIe power cables too.
-
-## 4. If nothing works
-
-Ask a neighbor to test with their power cable or monitor. If it still fails, find an organizer. We have some spare parts for testing, but we can't promise miracles.
+If you see a temperature warning, shut down the PC. If it shut itself down, leave it off and ask for help.

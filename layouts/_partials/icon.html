@@ -1,0 +1,6 @@
+{{- with resources.Get (printf "icons/%s.svg" .name) -}}
+  {{- $tag := printf `<svg aria-hidden="true" focusable="false" class="%s"` (htmlEscape $.class) -}}
+  {{- replace .Content "<svg" $tag 1 | safeHTML -}}
+{{- else -}}
+  {{- errorf "Missing icon icons/%s.svg" .name -}}
+{{- end -}}

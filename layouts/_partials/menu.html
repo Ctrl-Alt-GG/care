@@ -1,0 +1,11 @@
+{{- $page := . -}}
+<nav aria-label="{{ i18n "menu" }}" class="flex flex-col lg:flex-row">
+  {{ range site.Sections.ByWeight }}
+    {{ if not (in site.MainSections .Section) }}
+      {{ errorf "Section %s missing from mainSections for %s" .Section .Language.Name }}
+    {{ end }}
+    <a class="rounded-lg px-2 py-3 text-sm font-semibold text-zinc-700 hover:bg-zinc-100 aria-[current]:text-brand-600 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:aria-[current]:text-brand-300"
+       href="{{ .RelPermalink }}"
+       {{ if $page.Eq . }}aria-current="page"{{ else if eq $page.Section .Section }}aria-current="location"{{ end }}>{{ .LinkTitle }}</a>
+  {{ end }}
+</nav>

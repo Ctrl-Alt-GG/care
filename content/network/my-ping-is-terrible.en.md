@@ -1,53 +1,24 @@
 ---
-title: "My Ping is Terrible"
-date: 2026-02-27T10:00:00+01:00
-description: "Lag spikes? High latency? Check your background apps first."
-draft: false
-still_stuck: true
+title: "High ping or low FPS?"
+description: "Check your ping if your character jumps backwards, or watch your frame rate if the picture looks choppy."
+weight: 30
+aliases:
+  - /network/bandwidth-etiquette/
 ---
 
+If the game can show both ping and frames per second (FPS), turn on both counters. See which one changes when the game stutters.
 
-High ping usually means something on your machine is eating bandwidth.
+## My character jumps backwards or reacts late
 
-First, check **[Known Issues](/help/known-issues/)**.
+Check for a spike in ping. Ask if anyone else is lagging.
 
-{{< callout type="tip" >}}
-**Quick checklist — do these first:**
+- **It's just me.** Use Ethernet. Pause downloads and cloud backups, then check your ping again.
+- **Several of us lag at the same time.** [Tell an organiser]({{< relref "/help" >}}) where you're sitting, which server you're on and whether it happens on other servers too.
 
-1. **On Wi-Fi?** Switch to the Ethernet cable at your seat.
-2. **Pause all downloads:** Steam / Epic / Battle.net, Windows Update, browser tabs (YouTube, Twitch), torrent clients.
-3. **Open Resource Monitor** (`Win+R` → `resmon` → Network tab) and kill any process with unexpectedly high throughput.
-4. **Whole row lagging?** Tell staff — we'll check the switch uplink.
-{{< /callout >}}
+## The picture stutters and my FPS drops
 
-## 1. Stop downloads
+Turn down shadow quality and check the frame rate in the same spot. Restore the original setting if it makes no difference.
 
-Check for active downloads and pause everything:
-- Steam / Epic / Battle.net (auto-updates)
-- Windows Update
-- Browser tabs (YouTube, Twitch)
-- File sharing clients (torrent, DC++)
+If the PC slows down after a few minutes and the fans speed up, [check the vents]({{< relref "/hardware/pc-wont-start.md#heat" >}}).
 
-## 2. Wired vs Wireless
-
-Are you on Wi-Fi?
-
-- **Switch to cable.** Wi-Fi is for mobile devices and browsing, not competitive gaming.
-- We provide a network cable for every seat. Use it.
-
-## 3. Check local traffic
-
-Open Task Manager (Ctrl+Shift+Esc) > Performance > Ethernet.
-
-Or use Resource Monitor for more detail:
-1. Press `Win + R`, type `resmon`, press Enter.
-2. Go to the **Network** tab.
-3. Look at "Network Activity" to see exactly which program is using bandwidth.
-
-- If you see constant high throughput (Mbps) when you aren't doing anything, find the process responsible and kill it.
-
-## 4. Network congestion
-
-If your whole row is lagging:
-- Ask your neighbors if they are running heavy downloads.
-- If everyone is lagging and nobody is downloading, **tell staff**. We can check the switch uplink.
+If both counters look normal but movement looks less smooth than at home, [check your monitor's refresh rate]({{< relref "/hardware/monitor-refresh-rate.md" >}}).

@@ -1,62 +1,19 @@
 ---
-description: Create a new partial template under layouts/partials/
+description: Add a shared Hugo template to Care
 mode: agent
 ---
 
-# New partial
+# Add a partial
 
-Inputs:
+The template should do the following.
 
-- `${input:area}` — subfolder under `layouts/partials/` (`head`, `footer`,
-  `content`, …). Use an existing one whenever possible; create a new
-  subfolder only if the partial does not belong to any current group.
-- `${input:name}` — kebab-case filename (without `.html`).
-- `${input:summary}` — one sentence about what the partial renders.
+${input:summary}
 
-## Before writing anything
-
-1. List `layouts/partials/${input:area}/` (if the area exists) and
-   `layouts/partials/` for top-level partials. If an existing partial
-   already covers the need, extend it rather than forking.
-2. Decide the partial's input contract. Options:
-   - `{{ partial "area/name.html" . }}` — receives the current page.
-   - `{{ partial "area/name.html" (dict "key" value …) }}` — receives an
-     explicit dict. Prefer this for reusable components.
-3. Confirm you are writing a **partial**, not a shortcode. Partials are for
-   template composition; shortcodes are for Markdown authors.
-
-## Create `layouts/partials/${input:area}/${input:name}.html`
-
-```html
-{{- /*
-  ${input:summary}
-
-  Call sites:
-    {{- /* layouts/.../somewhere.html */ -}}
-    {{ partial "${input:area}/${input:name}.html" (dict
-        "page"    .
-        "variant" "default"
-    ) }}
-*/ -}}
-{{- $page    := .page    | default . -}}
-{{- $variant := .variant | default "default" -}}
-
-<div class="…">
-  …
-</div>
-```
-
-Rules:
-
-- Start with `$page := .page | default .` (or similar) so the partial
-  works both with a page context and with an explicit dict.
-- Use `.Param "foo.bar"` for configuration so values cascade.
-- All user-facing strings go through `{{ i18n "key" }}`; add the key to
-  both `i18n/hu.toml` and `i18n/en.toml`.
-- Use the `icon.html` partial instead of inlining SVG.
-
-## After writing
-
-1. Add at least one call site. An unused partial is dead code.
-2. Run `npm run build` and confirm no template errors and no new lint
-   issues in the CSS build.
+1. Read [AGENTS.md](../../AGENTS.md) and the [template conventions](../instructions/hugo-templates.instructions.md).
+   Find where the markup is used and extend an existing partial if it fits.
+2. If a separate partial makes the calling templates easier to read, create
+   `layouts/_partials/${input:area}/${input:name}.html`. Pass the current page
+   or a small dictionary of the values it needs. Update the callers.
+3. Use Tailwind utilities, `icon.html` for icons and `i18n` for shared labels.
+   Add translations to both language files. Keep navigation on the current host.
+4. Run `npm run check:all` and inspect the affected pages in both languages.

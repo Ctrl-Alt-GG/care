@@ -1,79 +1,22 @@
 ---
-description: Scaffold a new bilingual guide page under content/<section>/
+description: Answer a player's support question in Hungarian and English
 mode: agent
 ---
 
-# New bilingual guide
+# Answer a LAN question
 
-Inputs:
+A player asks "${input:question}". Read [AGENTS.md](../../AGENTS.md) and the
+[content rules](../instructions/content-bilingual.instructions.md).
 
-- `${input:section}` — one of the sections listed in `mainSections`
-  (`[languages.hu.params]` / `[languages.en.params]`) in `hugo.toml`.
-  Stop and ask the user if they pick one that is not whitelisted.
-- `${input:slug}` — kebab-case, unique within the section.
-- `${input:titleHu}` — Hungarian page title.
-- `${input:titleEn}` — English page title.
-- `${input:descriptionHu}` — Hungarian description, one sentence, ≤160 chars.
-- `${input:descriptionEn}` — English description, one sentence, ≤160 chars.
-
-## Steps
-
-1. Pick a `weight`: read existing siblings under
-   `content/${input:section}/` and choose the next free multiple of 10
-   after the current max. Use the **same** weight for both locales.
-2. Create `content/${input:section}/${input:slug}.md` (Hungarian default):
-
-   ```markdown
-   ---
-   title: "${input:titleHu}"
-   description: "${input:descriptionHu}"
-   weight: <chosen weight>
-   ---
-
-   {{< callout type="note" >}}
-   Rövid bevezető — mit tud meg az olvasó ezen az oldalon.
-   {{< /callout >}}
-
-   ## Mi a probléma?
-
-   …
-
-   ## Megoldás
-
-   …
-   ```
-
-3. Create `content/${input:section}/${input:slug}.en.md` with the **same**
-   `weight` and translated `title` / `description`:
-
-   ```markdown
-   ---
-   title: "${input:titleEn}"
-   description: "${input:descriptionEn}"
-   weight: <same weight>
-   ---
-
-   {{< callout type="note" >}}
-   Short intro — what the reader will learn on this page.
-   {{< /callout >}}
-
-   ## What's the problem?
-
-   …
-
-   ## Fix
-
-   …
-   ```
-
-4. Do **not** touch menus, `hugo.toml`, or any other file — the page will
-   be picked up automatically by its section list.
-5. Run `npm run build` and report any template errors back.
-
-## Invariants to double-check before finishing
-
-- Both files exist and have matching `weight`.
-- Neither sets `url`, `slug`, or `aliases`.
-- Hungarian comes first (it is the default locale); English mirrors it.
-- Shortcodes used (`callout`, `problem-link`) still match the parameters
-  declared in `layouts/shortcodes/`.
+1. Search both languages for the symptom and the task. If a guide already
+   covers it, improve that pair and link to the relevant step.
+2. Check that `${input:section}` appears in `mainSections` in `hugo.toml`.
+   Use a short, unused kebab-case slug. Check old aliases too.
+3. Write the Hungarian guide in `content/${input:section}/${input:slug}.md`.
+   Give it a title a player would recognise, a one-sentence description and a
+   free weight near related guides. Lead with the first safe action. Say what
+   the player should see next and when to stop and get help.
+4. Write the matching `.en.md`. Check the steps against the actual controls in
+   each language. Leave out unconfirmed event details and flag them for review.
+5. Run `npm run check:all`. Follow the steps on a phone in both languages.
+   Report what passed and what still needs testing at the venue.

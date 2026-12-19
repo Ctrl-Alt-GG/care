@@ -1,53 +1,26 @@
 ---
-title: "File Sharing on the LAN"
-date: 2026-02-27T10:00:00+01:00
-description: "Share game files, not viruses. The rules."
-draft: false
+title: "Where do I download the game?"
+linkTitle: "Game downloads and Filehost"
+description: "Use the game's launcher to install or update it and Filehost to get files the organisers have shared."
+weight: 50
+aliases:
+  - /software/local-downloads/
 ---
 
-Sharing large files over the LAN is fast and saves internet bandwidth.
+Install or update the game through its usual launcher. For a Steam game, open your Steam library. At the LAN, pause all downloads except the game you're about to play.
 
-## Ctrl-Alt-GG Filehost
+## How do I use the LAN cache? {#cache}
 
-The event's file-sharing service is available in a browser and over SMB at [filehost.ctrl-alt-gg.hu](https://filehost.ctrl-alt-gg.hu/).
+Leave [DNS on automatic]({{< relref "/network/network-troubleshooting.md#dns" >}}). For supported downloads, you automatically get cached files over the LAN. Anything missing from the cache comes from the internet.
 
-**Login details:**
+[Has the download stopped?]({{< relref "game-launcher-fixes.md#download" >}})
 
-- **Username:** `lanshare`
-- **Password:** `lanshare`
+## How do I download a file from Filehost? {#filehost}
 
-### In a browser
+Open [Spawn](https://www.ctrl-alt-gg.hu/) on your PC and choose [Filehost](https://filehost.ctrl-alt-gg.hu/). Filehost is only available on the venue network.
 
-Open [filehost.ctrl-alt-gg.hu](https://filehost.ctrl-alt-gg.hu/) and sign in with the details above.
+Look in the folder the organisers named. If the site asks for a password or you can't find the file, [tell an organiser what you're looking for]({{< relref "/help" >}}).
 
-### Over SMB
+## Filehost won't load
 
-In Windows, enter this in the File Explorer address bar:
-
-```text
-\\filehost.ctrl-alt-gg.hu
-```
-
-When prompted, enter the `lanshare` username and password. To use it as a mapped drive, choose **This PC > Map network drive** and enter the same SMB address.
-
-Do not reuse these credentials for another service, and do not upload personal or confidential files to a shared location.
-
-## Allowed Tools
-
-- **DC++ (Direct Connect):** If we run a hub, use it.
-- **Windows File Sharing (SMB):** Great for small groups.
-- **USB Drives:** The classic "Sneakernet". Reliable.
-
-## The Rules
-
-1. **No Piracy:** Do not share cracked games, movies, or software.
-2. **Scan for Viruses:** Don't be the person who infects the whole row.
-3. **Respect Bandwidth:** Don't saturate the switch uplink with 10 simultaneous transfers.
-
-## How to use Windows Sharing
-
-1. Right-click folder > Properties > Sharing.
-2. Click **Share...**
-3. Select **Everyone** > Add > Read (or Read/Write).
-4. Click **Share**.
-5. Tell your friend your PC name or IP address (`\\YourPCName`).
+Try the [server list](https://servers.ctrl-alt-gg.hu/) on the same PC. If neither page loads, [check your connection]({{< relref "/network/network-troubleshooting.md" >}}). If only Filehost is down, post the error message in **#support**.

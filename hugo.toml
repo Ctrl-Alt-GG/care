@@ -1,116 +1,25 @@
 baseURL = 'https://care.ctrl-alt-gg.hu/'
+title = 'Ctrl-Alt-GG Care'
 defaultContentLanguage = 'hu'
+disableKinds = ['taxonomy', 'term', 'rss']
+mainSections = ['network', 'hardware', 'software', 'lobby', 'logistics', 'wellness', 'help']
 
-summaryLength = 20 # 20 words are approximately 160 characters
+[module.hugoVersion]
+  min = '0.172.4'
 
-[pagination]
-	pagerSize = 100 # <- Set the desired number of posts per page 
+[[build.cachebusters]]
+  source = '^layouts/'
+  target = 'css'
 
-[languages]
-	[languages.hu]
-		locale = 'hu'
-		label = 'Magyar'
-		title = 'Ctrl-Alt-GG Care'
-		weight = 1
+[security.exec]
+  allow = ['^node$', '^tailwindcss$']
 
-		[languages.hu.params]
-			description = "Technikai támogatás, hálózati hibakeresés és segítség a Ctrl-Alt-GG LAN közösségnek."
-			mainSections = ['network', 'hardware', 'software', 'wellness', 'logistics', 'help']
+[languages.hu]
+  locale = 'hu'
+  label = 'Magyar'
+  weight = 1
 
-		[languages.hu.author]
-			name = 'Ctrl-Alt-GG'
-
-		[[languages.hu.menu.main]]
-			name = 'Kezdőlap'
-			identifier = 'menu_home'
-			pageRef = '/'
-			weight = 10
-		[[languages.hu.menu.main]]
-			name = 'Hálózat'
-			identifier = 'menu_network'
-			pageRef = '/network'
-			weight = 15
-		[[languages.hu.menu.main]]
-			name = 'Hardver'
-			identifier = 'menu_hardware'
-			pageRef = '/hardware'
-			weight = 16
-		[[languages.hu.menu.main]]
-			name = 'Szoftver'
-			identifier = 'menu_software'
-			pageRef = '/software'
-			weight = 17
-		[[languages.hu.menu.main]]
-			name = 'Jólét'
-			identifier = 'menu_wellness'
-			pageRef = '/wellness'
-			weight = 18
-		[[languages.hu.menu.main]]
-			name = 'Logisztika'
-			identifier = 'menu_logistics'
-			pageRef = '/logistics'
-			weight = 19
-		[[languages.hu.menu.main]]
-			name = 'Segítség'
-			identifier = 'menu_help'
-			pageRef = '/help'
-			weight = 20
-
-	[languages.en]
-		locale = 'en'
-		label = 'English'
-		title = 'Ctrl-Alt-GG Care'
-		weight = 2
-
-		[languages.en.params]
-			description = "Technical support, network troubleshooting, and help for the Ctrl-Alt-GG LAN community."
-			mainSections = ['network', 'hardware', 'software', 'wellness', 'logistics', 'help']
-
-		[languages.en.author]
-			name = 'Ctrl-Alt-GG'
-
-		[[languages.en.menu.main]]
-			name = 'Home'
-			identifier = 'menu_home'
-			pageRef = '/'
-			weight = 10
-		[[languages.en.menu.main]]
-			name = 'Network'
-			identifier = 'menu_network'
-			pageRef = '/network'
-			weight = 15
-		[[languages.en.menu.main]]
-			name = 'Hardware'
-			identifier = 'menu_hardware'
-			pageRef = '/hardware'
-			weight = 16
-		[[languages.en.menu.main]]
-			name = 'Software'
-			identifier = 'menu_software'
-			pageRef = '/software'
-			weight = 17
-		[[languages.en.menu.main]]
-			name = 'Wellness'
-			identifier = 'menu_wellness'
-			pageRef = '/wellness'
-			weight = 18
-		[[languages.en.menu.main]]
-			name = 'Logistics'
-			identifier = 'menu_logistics'
-			pageRef = '/logistics'
-			weight = 19
-		[[languages.en.menu.main]]
-			name = 'Get Help'
-			identifier = 'menu_help'
-			pageRef = '/help'
-			weight = 20
-
-copyright = "2025-2026 Ctrl-Alt-GG"
-
-[module]
-  [module.hugoVersion]
-    extended = true
-    min = "0.160.0"
-  [[module.mounts]] # Directing the assets folder to static.
-	source = 'assets'
-	target = 'static'
+[languages.en]
+  locale = 'en-gb'
+  label = 'English'
+  weight = 2

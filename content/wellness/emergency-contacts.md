@@ -1,34 +1,20 @@
 ---
-title: "Vészhelyzet és biztonság"
-date: 2026-02-27T10:00:00+01:00
-description: "Elsősegély, tűzbiztonság és komoly problémák jelentése."
-draft: false
+title: "Segélyhívás és zaklatás bejelentése"
+linkTitle: "Segélyhívás és zaklatás bejelentése"
+description: "Vészhelyzetben hívd a 112-t, zaklatásról pedig négyszemközt is beszélhetsz egy szervezővel."
+weight: 10
+aliases:
+  - /wellness/being-a-decent-human/
 ---
 
-Ezt tudd, mielőtt szükség lenne rá.
+**Ha valaki súlyosan megsérült vagy közvetlen veszélyben van, hívd a [112-t](tel:112).** Kérj meg valakit, hogy közben szóljon egy szervezőnek.
 
-## Egészségügyi vészhelyzet
+- Mondd meg a pontos címet és azt, hogy az épületen belül hol vagytok. Ha nem tudod a címet, kérj meg valakit, hogy közben kérdezze meg a szervezőktől.
+- Mondd el, mi történt, hányan sérültek meg, milyen súlyosan, és van-e még valaki veszélyben.
+- Add meg a neved és a telefonszámod. Kövesd a diszpécser utasításait.
 
-- **Kisebb (vágás, fejfájás):** Menj a szervezői pulthoz. Van alap elsősegély csomagunk.
-- **Súlyos (összeesés, roham, komoly sérülés):**
-  1. Azonnal hívd a **112**-t.
-  2. Kiálts: **ORVOS** vagy **STAFF**.
-  3. Tisztítsd ki a területet a sérült körül.
+## Ha valaki zaklat vagy fenyeget {#private}
 
-## Tűz
+Szólj egy szervezőnek, és kérd meg, hogy menjetek félre. A STAFF feliratú pólóról ismered meg a szervezőket. Ha szeretnéd, vigyél magaddal valakit, akiben megbízol.
 
-- Ha megszólal a riasztó, **azonnal hagyd el** az épületet.
-- Ne próbáld menteni a gépedet. Pótolható. Te nem.
-- Gyülekezz a kijelölt külső gyülekezési ponton.
-
-## Zaklatás / biztonsági aggály
-
-- Ha valaki miatt veszélyben vagy kellemetlenül érzed magad:
-  - Menj azonnal a szervezői pulthoz.
-  - Kérd, hogy egy vezető szervezővel beszélhess privátban.
-  - Komolyan vesszük, és diszkréten kezeljük.
-
-## Talált tárgyak
-
-- Találtál valamit? Vidd a szervezői pulthoz.
-- Elhagytál valamit? Érdeklődj a szervezői pultnál.
+Nem kell előbb beszélned azzal, aki zaklat, és nem kell a közös Discord-csatornára írnod.

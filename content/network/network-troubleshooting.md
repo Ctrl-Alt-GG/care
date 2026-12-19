@@ -1,56 +1,31 @@
 ---
-title: "Hálózati hibakeresés (itt kezdd)"
-date: 2026-02-27T10:00:00+01:00
-description: "Gyors ellenőrző lista az online kapcsolathoz és a LAN szolgáltatásokhoz."
-draft: false
-still_stuck: true
+title: "Nincs net a gépemen"
+description: "A gépeden nézd meg, hogy a LAN kezdőlapja, a szerverlista és egy külső oldal közül melyik tölt be."
+weight: 10
+aliases:
+  - /network/ip-setup-basics/
+  - /network/wifi-vs-lan/
+  - /network/quick-command-reference/
+  - /network/networking-basics/
+  - /network/how-the-network-works/
 ---
 
+**A melletted ülőknél sincs net?** Szóljatok egy szervezőnek, vagy írjátok meg Discordon a **#support** csatornán, melyik sorban ültök és mi nem tölt be.
 
-A legtöbb gond **kábel/port**, **DHCP** vagy **helyi gépes beállítás**. Menj végig a lenti részeken sorban.
+## Csak nálam nincs net
 
-Először nézd meg az **[Ismert hibák](/help/known-issues/)** listát. Ha globális a hiba, feleslegesen szerelsz.
+1. Dugd be a kábelt a gépedbe vagy az Ethernet-adapterbe. Ha a gép nem érzékeli, szólj egy szervezőnek.
+2. Kapcsold ki a gépen a Wi-Fi-t a próba idejére. A [www.ctrl-alt-gg.hu](https://www.ctrl-alt-gg.hu/) címen a **Spawn** nyílik meg, ha a LAN-on vagy. Ha ugyanazt a honlapot látod, mint mobilnetről, [ellenőrizd a DNS-t](#dns).
+3. Nyisd meg a [szerverlistát](https://servers.ctrl-alt-gg.hu/) és egy másik lapon a [Wikipédiát](https://hu.wikipedia.org/) is.
 
-## Alapok
+## Melyik oldal jön be? {#test}
 
-- Ethernet kábel stabilan bedugva (mindkét oldalon), linkfény látható
-- VPN-ek és "hálózati eszközök" kikapcsolva
+- **Mindkettő.** Ha a játék nem csatlakozik, [ellenőrizd a szervercímet]({{< relref "cant-see-the-server.md#missing" >}}). Ha a cím jó, de a játék továbbra is időtúllépést jelez, írd meg a szerver nevét és a hibát a **#support** csatornán.
+- **Csak az egyik.** Mutasd meg egy szervezőnek, melyik oldal milyen hibát ír ki.
+- **Egyik sem.** Nézd meg, mit jelez a gép az [Ethernet beállításainál](#dns).
 
-{{< callout type="warning" >}}
-**Ne hozz saját hálózati eszközt:**
-- Sem switchet, routert, sem Wi-Fi AP-t
-- Ne oszd meg saját interneted
-- Ne futtass DHCP szervert vagy hálózati scannert
-{{< /callout >}}
+## IP és DNS Windows 11-ben {#dns}
 
-## Kapcsolat diagnosztika
+A **Gépház > Hálózat és internet > Ethernet** oldalon az IP-címnél és a DNS-nél is az **Automatikus (DHCP)** beállítást keresd. Saját DNS-sel előfordulhat, hogy a helyi oldalakat nem éred el.
 
-Nyisd meg a LAN portált: [spawn.ctrl-alt-gg.hu](https://spawn.ctrl-alt-gg.hu)
-
-| Portál betölt? | Mit jelent | Következő lépés |
-|---|---|---|
-| ✅ Igen | Van LAN hozzáférésed | Ellenőrizd a [szerver állapotot](https://servers.ctrl-alt-gg.hu) |
-| ❌ Nem | IP / kábel hiba | Lásd az IP-megújítást lent |
-| Szerver zöld, játék nem megy | Tűzfal / port gond | Lásd a Tűzfal útmutatót |
-| Szerver piros / le van | Globális hiba | Szólj a staffnak |
-
-Ha egyszerre sok embernek rossz, először szólj a staffnak — ne pazarolj időt helyi javítgatásra.
-
-## IP-cím megújítása
-
-Ha a portál nem tölt be a kábel újradugása után:
-
-**Windows:**
-```cmd
-ipconfig /release
-ipconfig /renew
-```
-
-**Linux:**
-```bash
-sudo dhclient -r && sudo dhclient -v
-```
-
-Az adapter legyen **Automatikus IP (DHCP)** módban — statikus IP nem fog működni a hálózatunkon.
-
-Ha egy idő után meghal a port, lehet, hogy túl sok eszközt kötöttél rá. Kérd a staffot újraengedélyezésre.
+Ha kézzel beállított címet látsz, kérj segítséget, mielőtt átírnád. Ha mindkét beállítás automatikus, de még sincs net, hagyd nyitva az ablakot, és [szólj egy szervezőnek]({{< relref "/help" >}}).

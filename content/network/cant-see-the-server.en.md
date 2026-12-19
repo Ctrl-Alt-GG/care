@@ -1,41 +1,32 @@
 ---
-title: "I Can't See the Server"
-date: 2026-02-27T10:00:00+01:00
-description: "Cable check, portal check, and what to do when nothing loads."
-draft: false
-still_stuck: true
+title: "I can't join the server"
+description: "Find the address on the LAN server list or use the error message to work out why you can't join."
+weight: 20
+aliases:
+  - /network/ports-and-game-connections/
+  - /software/version-mismatch/
 ---
 
+## I can't find the server {#missing}
 
-If you can't see a game server or the LAN portal, start here.
+1. On your PC at the LAN, open [Spawn](https://www.ctrl-alt-gg.hu/) and choose [Serverlist](https://servers.ctrl-alt-gg.hu/).
+2. Find the game. If there are several servers, ask your friends which one they're on.
+3. Copy one full address under **Addresses**, including the port if shown.
 
-First, check **[Known Issues](/help/known-issues/)**.
+If another player is hosting on their PC, ask them for an invite or address. If the server list won't load or shows **Network error!**, [check your connection]({{< relref "network-troubleshooting.md" >}}).
 
-## 1. Check network first
+## Where do I paste the address? {#connect}
 
-Run through [Network Troubleshooting](/network/network-troubleshooting/) if you haven't already (cable, link light, portal).
+- In **CS2**, go to **Settings > Game** and enable the [developer console](https://help.steampowered.com/en/faqs/view/4700-D10E-26BE-DDDD). Open the console, type `connect` followed by a space, paste the address and press Enter.
+- In **Minecraft Java Edition**, select [Multiplayer > Direct Connection](https://help.minecraft.net/hc/en-us/articles/32899741198989). Paste the address and select **Join Server**.
+- In **OpenTTD**, open [Multiplayer](https://wiki.openttd.org/en/Manual/Multiplayer) and choose **Add server**. Paste the address, select the server from the list and click **Join game**.
+- In **other games**, look for **Direct Connect**. If you have to pick from a list, clear the filters in the game's server browser and refresh it.
 
-## 2. IP configuration
+## I can see the server but can't join {#rejected}
 
-Make sure your network adapter is set to **Obtain an IP address automatically (DHCP)**.
+- **Wrong version or missing mod.** Ask someone who's already playing which version and mods they're using. Restart the game after making changes.
+- **Server full.** Wait for a slot or pick another server.
+- **Password required.** Ask the host or, in a tournament, the match admin.
+- **Connection timed out.** Ask someone else to try the same address. If they can join, [test your connection]({{< relref "network-troubleshooting.md" >}}). If they can't, [send us the server name and error message]({{< relref "/help" >}}).
 
-1. Press `Win + R`, type `ncpa.cpl`, press Enter.
-2. Right-click Ethernet > Properties.
-3. Select **Internet Protocol Version 4 (TCP/IPv4)** > Properties.
-4. Select **Obtain an IP address automatically**.
-
-**Static IPs are not allowed** and will not work.
-
-## 3. Server status
-
-Check [servers.ctrl-alt-gg.hu](https://servers.ctrl-alt-gg.hu).
-
-- If the server is red/down there, it's down for everyone.
-- If it's green but you can't see it, check your firewall.
-
-## 4. Firewall
-
-Temporarily disable your Windows Firewall or third-party antivirus firewall to test.
-
-- If the server appears, re-enable the firewall and add an exception for the game executable.
-- Do not leave your firewall disabled for the entire event.
+[Hosting a game nobody can join?]({{< relref "network-safety.md#hosting" >}})

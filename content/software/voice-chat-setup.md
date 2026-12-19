@@ -1,52 +1,25 @@
 ---
-title: "Hangcsevegés beállítása"
-date: 2026-02-27T10:00:00+01:00
-description: "TeamSpeak a LAN-on, Discord online. Push-to-talk erősen ajánlott."
-draft: false
+title: "Hogyan találjuk meg egymást a TeamSpeaken?"
+linkTitle: "TeamSpeak 3 és mikrofon"
+description: "A TeamSpeak 3-ban először a szervercímet hasonlítsátok össze, utána a csatorna nevét."
+weight: 40
 ---
 
-A LAN-on a **TeamSpeak 3**-at használjuk a hangkommunikációra.
+1. A gépeden nyisd meg a [LAN kezdőlapját](https://www.ctrl-alt-gg.hu/), majd kattints a [Serverlist](https://servers.ctrl-alt-gg.hu/) gombra. A TeamSpeak címét az **Addresses** alatt találod.
+2. A **TeamSpeak 3** kliensben nyisd meg a **Connections > Connect** ablakot. Másold be a címet, add meg a becenevedet, majd kattints a **Connect** gombra.
+3. Kérdezd meg a többiektől, melyik csatornán vannak, és kattints duplán a nevére.
 
-Miért? Mert helyi hálózaton fut, késleltetésmentes, és nem eszi a sávszélességet. A Discordot tartsd meg szöveges csevegésre és képmegosztásra.
+**Bent vagy, de nem látod a többieket?** Hasonlítsátok össze a szervercímet a portszámmal együtt. Két külön szerveren is lehet ugyanolyan nevű csatorna.
 
-## TeamSpeak 3 (Elsődleges)
+## Mikrofonpróba otthon {#mic}
 
-**Csatlakozás:**
-- **Cím:** A pontos címet a [servers.ctrl-alt-gg.hu](https://servers.ctrl-alt-gg.hu) oldalon találod.
-- **Jelszó:** Nincs (vagy a kivetítőn látható)
+A [letöltési oldalon](https://www.teamspeak.com/en/downloads/) válaszd a **TeamSpeak 3** fület, és telepítsd a klienst.
 
-**Push-to-Talk beállítása (Erősen ajánlott):**
-1. Tools > Options > Capture.
-2. Jelöld be: **Push-To-Talk**.
-3. Válassz egy gombot (pl. egér oldalsó gomb, V, Alt).
-4. Ellenőrizd a "Begin Test" gombbal.
+A gép hangbeállításaiban válaszd ki a headset mikrofonját. Mondj pár szót, és figyeld, mozog-e a jelszintjelző. A TeamSpeakben a **Tools > Options > Capture** alatt ugyanazt a mikrofont válaszd ki.
 
-**Hangerő normalizálás:**
-Ha valaki túl halk vagy túl hangos:
-- Jobb klikk a nevére > **Change Volume**.
+A LAN-on érdemes **Push-to-Talk** módot használni, hogy a melletted ülőket ne hallja az egész csapat. Olyan gombot válassz, amit játék közben másra nem használsz.
 
-## Discord (Online / Szöveg)
+## Nem halljuk egymást
 
-A Discordot elsősorban **szöveges kommunikációra**, bejelentésekre és "off-site" beszélgetésekre használjuk.
-
-Ha mégis Discordon hangalapú csevegést használsz (nem ajánlott játék közben a lag miatt):
-
-**Push-to-Talk beállítása:**
-1. User Settings (fogaskerék) > Voice & Video.
-2. Input Mode: **Push to Talk**.
-
-**Zajszűrés:**
-- Kapcsold be a **Krisp** zajszűrést, hogy ne hallatszódjon be az egész terem.
-
-## Nincs hang / nem látja a headsetet?
-
-1. **Windows:** Jobb klikk a hangszóró ikonra > Hangbeállítások > Kimeneti eszköz ellenőrzése.
-2. **USB Headset:** Húzd ki, várj 5 másodpercet, dugd vissza.
-3. **Játékban:** Nézd meg az audio beállításokat (sok játék "Default"-ra áll, ami lehet rossz).
-4. **Vezérlőpult:** Nyomd meg: `Win + R`, írd be: `mmsys.cpl`. Legyen a headseted az alapértelmezett eszköz.
-
-## Általános etikett
-
-- **Ne ordibálj.** A szomszédod 50 centire ül tőled.
-- **Használj zárt fejhallgatót.** A nyitott fejhallgatóból kiszűrődő hangot a mikrofonod visszahallja (visszhang).
-- **Némítsd magad**, ha eszel vagy köhögsz.
+- **Nem hallanak.** Ha a Push-to-Talk be van kapcsolva, tartsd lenyomva a beállított gombot, amíg beszélsz. Nézd meg, nincs-e lenémítva a mikrofon a headseten vagy a TeamSpeakben.
+- **A játékot hallom, a többieket nem.** A **Tools > Options > Playback** alatt válaszd ki a fejhallgatódat, és nézd meg a hangerőt.

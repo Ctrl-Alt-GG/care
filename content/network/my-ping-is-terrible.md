@@ -1,53 +1,24 @@
 ---
-title: "Nagyon rossz a pingem"
-date: 2026-02-27T10:00:00+01:00
-description: "Lag spike vagy magas késleltetés? Először a háttérben futó appokat nézd meg."
-draft: false
-still_stuck: true
+title: "Magas a pingem vagy akad a játék"
+description: "Ha visszaugrik a karaktered, nézd meg a pinget, ha pedig szaggat a kép, figyeld az FPS-t."
+weight: 30
+aliases:
+  - /network/bandwidth-etiquette/
 ---
 
+Ha a játék ki tudja írni a pinget és az FPS-t, kapcsold be mindkettőt. Figyeld meg, melyik változik, amikor megakad a játék.
 
-A magas ping általában azt jelenti, hogy valami a gépeden éppen sávszélességet eszik.
+## Késve reagál a játék, visszaugrik a karakterem
 
-Először nézd meg az **[Ismert hibák](/help/known-issues/)** listát.
+Nézd meg, megugrik-e a pinged. Kérdezz rá a többieknél, hogy ők is laggolnak-e.
 
-{{< callout type="tip" >}}
-**Gyors ellenőrzőlista — először ezeket csináld:**
+- **Csak nálam akad.** Játssz kábelen. Szüneteltesd a letöltéseket és a fájlok szinkronizálását a felhőbe, majd nézd meg újra a pingedet.
+- **Többünknél egyszerre akad.** [Szóljatok egy szervezőnek]({{< relref "/help" >}}). Mondjátok meg, hol ültök, melyik szerveren játszotok, és hogy másik szerveren is jelentkezik-e a gond.
 
-1. **Wifin vagy?** Csatlakozz az Ethernet kábelre a helyednél.
-2. **Állíts le minden letöltést:** Steam / Epic / Battle.net, Windows Update, böngésző tabok (YouTube, Twitch), torrent kliensek.
-3. **Nyisd meg a Resource Monitort** (`Win+R` → `resmon` → Network fül), és öld meg a nagy forgalmat okozó folyamatot.
-4. **Az egész sor laggol?** Szólj a staffnak — ellenőrizni fogjuk a switch uplinket.
-{{< /callout >}}
+## Szaggat a kép, leesik az FPS
 
-## 1. Letöltések leállítása
+Vedd lejjebb az árnyékok minőségét, és a pálya ugyanazon a pontján nézd meg újra az FPS-t. Ha nem javult, állítsd vissza.
 
-Keress aktív letöltéseket és szüneteltess mindent:
-- Steam / Epic / Battle.net (auto frissítések)
-- Windows Update
-- Böngésző tabok (YouTube, Twitch)
-- Fájlmegosztó kliensek (torrent, DC++)
+Ha pár perc játék után lassul be a gép, és felpörögnek a ventilátorok, [nézd meg, nem takarja-e valami a szellőzőnyílásokat]({{< relref "/hardware/pc-wont-start.md#heat" >}}).
 
-## 2. Vezetékes vagy wifi
-
-Wifin vagy?
-
-- **Válts kábelre.** A wifi mobilhoz és böngészéshez jó, kompetitív játékhoz nem.
-- Minden helyhez adunk hálózati kábelt. Használd azt.
-
-## 3. Helyi forgalom ellenőrzése
-
-Nyisd meg a Task Managert (Ctrl+Shift+Esc) > Performance > Ethernet.
-
-Vagy használd a Resource Monitort a részletekért:
-1. Nyomd meg: `Win + R`, írd be: `resmon`, majd Enter.
-2. Menj a **Network** fülre.
-3. A "Network Activity" alatt látod, pontosan melyik program eszi a sávszélességet.
-
-- Ha állandóan magas Mbps forgalmat látsz úgy, hogy semmit nem csinálsz, keresd meg a folyamatot és állítsd le.
-
-## 4. Hálózati túlterhelés
-
-Ha az egész sor laggol:
-- Kérdezd meg a szomszédokat, fut-e náluk nagy letöltés.
-- Ha mindenki laggol és senki sem tölt, **szólj a staffnak**. Ellenőrizni tudjuk a switch uplinket.
+Ha a pinged és az FPS-ed is a megszokott, de darabosabb a kép, mint otthon, [ellenőrizd a monitor képfrissítését]({{< relref "/hardware/monitor-refresh-rate.md" >}}).

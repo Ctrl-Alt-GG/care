@@ -1,41 +1,20 @@
 ---
-title: "Staying Safe on a Shared Network"
-date: 2026-02-27T10:00:00+01:00
-description: "You are on a network with 100 strangers. Here is how to stay safe."
-draft: false
+title: "Should I let the game through Windows Firewall?"
+linkTitle: "Hosting a game and Windows Firewall"
+description: "If nobody can join a game you're hosting, check whether the game needs a temporary firewall exception."
+weight: 40
+aliases:
+  - /network/firewall-and-antivirus-checks/
 ---
 
-A LAN party is a friendly environment, but technically, it's a public network. Hundreds of unknown devices are connected to the same switches. You don't need to be paranoid, but basic precautions are mandatory.
+Keep the firewall on. Use the **Public network** profile at the LAN. In Windows 11 you'll find it under **Settings > Network & internet > Ethernet**.
 
-## 1. Treat it like a Public Network
+If you're joining someone else's game, [check the address and error message]({{< relref "cant-see-the-server.md" >}}). Don't open ports by trial and error.
 
-When Windows asks if the network is "Private" or "Public", **Public** is the safer choice as it hides your computer.
+## If you're hosting {#hosting}
 
-*Note: For LAN gaming, you might need to switch to Private or allow the game through the firewall. See: [Firewall and Antivirus Checks](/network/firewall-and-antivirus-checks/).*
+Check that everyone is trying the right address. Only allow a game you trust, and only if its documentation says it needs incoming connections.
 
-## 2. Keep Your Firewall On
-
-Never completely disable Windows Defender or your firewall. If a game isn't working, allow only that specific port/application instead of turning off all protection.
-
-## 3. Close Unnecessary Ports
-
-- Turn off file sharing if you aren't using it.
-- If you are a developer (Docker, web servers, databases), don't leave them running bound to `0.0.0.0` without password protection. You don't want someone accidentally (or intentionally) wiping your projects.
-
-## 4. Lock Your Screen (Win + L)
-
-Whenever you leave your desk (bathroom, food, sleep), **always lock your screen**.
-
-- Windows: `Win + L`
-- Mac: `Ctrl + Cmd + Q`
-
-This protects you from "funny" messages sent in your name and secures your accounts.
-
-## 5. Use Only Official Networks
-
-- Wired: Plug directly into the wall jack.
-- Wi-Fi: Connect only to the official SSID. If you see "Free Wifi" or similar networks that aren't ours, do not connect - they could be phishing attempts.
-
-## +1: Update!
-
-The [best defense](/software/before-you-arrive/) is keeping your OS and software up to date. Updates patch 99% of security vulnerabilities.
+1. Open **Windows Security > Firewall & network protection > Allow an app through firewall**. Select **Change settings**.
+2. Find the game and note which boxes are ticked. Add permission only for the active network profile and select **OK**.
+3. Ask someone to join. If they can't, restore the original settings now. If they can, restore them when you finish playing. Otherwise the exception will apply on other public networks too.

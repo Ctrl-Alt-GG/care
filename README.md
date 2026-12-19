@@ -1,67 +1,68 @@
 # Ctrl-Alt-GG Care
 
-Support and care hub for the [Ctrl-Alt-GG](https://ctrl-alt-gg.hu) LAN community — troubleshooting guides, house rules, arrival info, and wellness tips. Bilingual (Hungarian / English). Live at <https://care.ctrl-alt-gg.hu/>.
+[Care](https://care.ctrl-alt-gg.hu/) is the static support site for the
+Ctrl-Alt-GG LAN. Players can check their setup before leaving home, find a
+fix from their seat or see how to reach an organiser. The default language is
+Hungarian. [English](https://care.ctrl-alt-gg.hu/en/) has the same guides.
 
-The site exists so nobody has to DM an organiser at 2 AM to ask why the Wi-Fi is slow or where the kitchen is. Content is short, practical, and written for tired gamers.
+## Before a LAN
 
-## Stack
+Use the [event checklist](.github/ISSUE_TEMPLATE/content_update.md) to verify
+services, support contacts and the help QR code. Print each home page on A4
+and write in the venue address, staff location and assembly point. Post the
+sheets where people can find them if the network is down. Keep private details
+and credentials out of the repository.
 
-Hugo (extended) + Tailwind CSS v4 + Node.js, deployed to Azure Static Web Apps.
+The [review and change plan](PLAN.md) explains what changed and which checks
+need a player account or access to the venue.
 
-Tool versions and build commands are pinned in the repo — don't copy them into docs. Read them from:
+## Run locally
 
-- `.nvmrc` and `engines.node` in `package.json` — Node version
-- `module.hugoVersion` in `hugo.toml` — Hugo version floor
-- `scripts` in `package.json` — dev and build commands
+Install the standard Hugo release specified in `hugo.toml` and use the
+Node version in `.nvmrc`.
 
-## Local development
-
-```bash
+```sh
 nvm use
 npm ci
 npm run dev
 ```
 
-The dev server runs Tailwind in watch mode alongside `hugo server` and serves the site at <http://localhost:1313/>.
+Open <http://localhost:1313/> or <http://localhost:1313/en/>. Hugo runs the
+Tailwind CLI and rebuilds the stylesheet when you edit a template.
 
-## Build
+## Edit and check a guide
 
-```bash
-npm run build
-```
+1. Look for an existing answer in `content/<section>/`. Write the Hungarian
+   `<slug>.md` first and the matching `<slug>.en.md` second. Keep the same
+   weight in both files. See the [content rules](.github/instructions/content-bilingual.instructions.md)
+   for aliases, links and metadata.
+2. Run `npm run check:all`. This builds the production site in `public/` and
+   checks translations, page content, links, assets, redirects and error
+   pages. Use `npm run check` to recheck an existing build.
+3. Try the task in both languages on a phone. Make sure the first step is
+   safe, the result is clear and players know when to ask for help.
 
-This builds the Tailwind stylesheet first, then runs Hugo. Output is written to `public/`. Never run `hugo` directly without `npm run build:css` first — templates reference classes that only exist in the compiled stylesheet.
+For a Lobby guide, add its link to both indexes in `content/lobby/`.
+The `lobby-screen` shortcode pairs `assets/screenshots/lobby/<name>.hu.png`
+with `<name>.en.png`. Capture the same controls at double resolution using
+test accounts. Keep barcodes, payment details and personal data out of the
+frame. Describe the controls in each guide's `alt` text.
 
-## Project layout
-
-- `content/<section>/` — bilingual Markdown pairs: `<slug>.md` (Hungarian) + `<slug>.en.md` (English). `weight`, `draft`, `date`, and slugs must match across the pair.
-- `layouts/` — Hugo templates. `shortcodes/` contains the authoring API (`callout`, `problem-link`); `partials/` holds reusable fragments.
-- `assets/css/main.css` — Tailwind v4 source. The compiled output in `assets/css/compiled/` is git-ignored.
-- `assets/icons/` — SVG set referenced by the `icon.html` partial.
-- `i18n/hu.toml`, `i18n/en.toml` — per-locale string tables. Every user-facing string goes through `{{ i18n "key" }}`.
-- `static/` — files copied verbatim to the site root.
-
-Sections (whitelisted in `mainSections` per language in `hugo.toml`):
-
-| Section | Description |
-|---------|-------------|
-| `network/` | Network & connectivity guides |
-| `hardware/` | Hardware & power guides |
-| `software/` | Software basics |
-| `wellness/` | Wellness & community |
-| `logistics/` | Logistics & arrival |
-| `help/` | How to get help |
-
-## Contributing and working with AI agents
-
-The canonical contributor guide — for humans and AI agents alike — is [`AGENTS.md`](AGENTS.md). It covers bilingual parity rules, templating conventions, the Tailwind setup, and the "do-not-touch" list.
-
-Path-scoped rules for Copilot and other agents live under `.github/instructions/` and are auto-applied by glob. Reusable slash-command scaffolds (new guide, new shortcode, new partial) live under `.github/prompts/`.
-
-When opening a PR, follow [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md). The most important checks are that `npm run build` is clean, no generated artefacts are committed, and bilingual parity is maintained.
+Templates live in `layouts/`, shared text in `i18n/` and Tailwind settings
+in `assets/css/main.css`. The site uses system fonts and works without
+JavaScript. See [AGENTS.md](AGENTS.md) for repository conventions.
 
 ## Deployment
 
-Pushes and PRs targeting `main` build the site once and deploy the resulting artifact to Azure Static Web Apps via the workflow in `.github/workflows/`. The required build order (`npm ci` → `npm run build:css` → `hugo`) is encoded there and mirrors the npm scripts.
+The [workflow](.github/workflows/azure-static-web-apps-wonderful-grass-0cbc8d203.yml)
+checks the build before uploading `public/`. Pull requests from this repository
+get an Azure Static Web Apps preview. Pushes to `main` deploy the site and
+package the same files in `ghcr.io/ctrl-alt-gg/care`. The image serves the
+site using unprivileged nginx on port 8080.
 
-Pushes to `main` also package the same artifact as an unprivileged OCI image at `ghcr.io/ctrl-alt-gg/care`, tagged with `latest` and the source commit SHA. The image serves the site on port `8080`.
+To test the image locally after `npm run check:all`, run
+
+```sh
+docker build -t care-local .
+docker run --rm -p 127.0.0.1:8080:8080 care-local
+```

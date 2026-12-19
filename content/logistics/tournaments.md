@@ -1,39 +1,32 @@
 ---
-title: "Versenyek és csapatjelentkezés"
-date: 2026-02-27T10:00:00+01:00
-description: "Hogyan nevezd be a csapatod, és mire figyelj, hogy ne maradj le."
-draft: false
+title: "Hogyan nevezünk a versenyre?"
+linkTitle: "Nevezés a Lobbyban"
+description: "A Lobbyban a csapatkapitány nevezi be a csapatot, és ha változik a névsor, újra le kell adnia a nevezést."
+weight: 30
+aliases:
+  - /logistics/during-the-tournament/
 ---
 
-A LAN-on a versenyek extra élményt adnak, de a részvétel általában nem kötelező.
+A [Lobbyban](https://lobby.ctrl-alt-gg.hu/teams/) a csapat létrehozása után **külön kell neveznetek a versenyre**. Ezt csak a kapitány tudja megtenni.
 
-## Hol jelentkezz
+Nézzétek meg a kiírásban a létszámot és a határidőt. Mindenkinek legyen [érvényes jegye]({{< relref "tickets-and-registration.md" >}}). Ha a Lobby engedi, nevezzetek hiányos csapattal vagy akár egyedül is. Utána is [kereshettek csapattársakat]({{< relref "find-a-team.md" >}}).
 
-- A versenyjelentkezés a lobby felületén történik: [lobby.ctrl-alt-gg.hu](https://lobby.ctrl-alt-gg.hu/)
-- Egyes versenyekhez külön csapatoldal tartozik: [lobby.ctrl-alt-gg.hu/teams/](https://lobby.ctrl-alt-gg.hu/teams/)
-- A határidőket mindig az aktuális eseményhez kommunikáljuk.
+[Már neveztetek, de változna a csapat?]({{< relref "tournaments.md#roster" >}})
 
-## Csapatméret és felállás
+1. A kapitány [létrehozza a csapatot]({{< relref "/lobby/captain.md" >}}), és elküldi a linket a többieknek.
+2. Ha többen indultok, a többiek [jelentkeznek a csapatba]({{< relref "/lobby/join-team.md" >}}), a kapitány pedig a **Tagok** között [felveszi őket]({{< relref "/lobby/captain.md#members" >}}).
+3. A kapitány a **Verseny részvétel** résznél ellenőrzi a feltételeket, majd a **Jelentkezz a következő eseményre!** gombra kattint.
 
-- A csapatméret játéktól függően változhat (pl. 1-3 fő).
-- Ha még nincs teljes csapatod, akkor is érdemes jelentkezni.
-- Emberhátrányos indulás bizonyos versenyeknél lehetséges.
+{{< lobby-screen name="checklist" alt="A két zöld pipa jelzi, hogy rendben van a létszám és mindenkinek van jegye. A piros felirat szerint a csapat még nem nevezett." >}}
 
-## Fontos: a csapatot véglegesíteni is kell
+**A zöld pipáktól még nem vagytok benevezve.** A csapat oldalán a gomb megnyomása után látjátok, hogy a nevezés elbírálás alatt van.
 
-- Nem elég csak létrehozni a csapatot és felvenni a tagokat.
-- A csapatkapitánynak külön rá kell kattintania a végleges versenyjelentkezésre.
-- Jelentkezés nélkül a rendszer úgy veheti, hogy még nem indultok.
+[Nem látjátok a gombot, vagy ellenőriznétek, hogy elfogadták-e a nevezést?]({{< relref "/lobby/entry.md" >}})
 
-## Toborzás
+Sorsolás után a [Bracketben látjátok, mikor és ki ellen játszotok]({{< relref "/software/follow-tournament.md" >}}).
 
-- Ha hiányzik ember, toborozz Discordon vagy az eseményen.
-- A legjobb csapatok gyakran vegyes társaságokból állnak össze a helyszínen.
+## Változtatnánk a csapaton {#roster}
 
-## Jegyfeltétel
+**Ha lezárult a nevezés, előbb szóljatok a verseny szervezőjének.** Ha valaki csatlakozik vagy kilép, a Lobby a már elfogadott nevezést is visszavonja. Ez akkor is megtörténik, ha [egy jelentkező visszalép]({{< relref "/lobby/entry.md#again" >}}).
 
-- Versenyen csak érvényes eseményjeggyel lehet részt venni.
-- Csapatos nevezésnél minden tagnak rendezett jeggyel kell rendelkeznie.
-
-További részletek a jegyekről: [Jegyek és regisztráció](/logistics/tickets-and-registration/).
-Kommunikációhoz és toborzáshoz: [Kommunikáció](/help/communication-channels/).
+[Ha két csapat összeáll vagy új játékost vesztek fel]({{< relref "find-a-team.md#merge" >}}), a kapitánynak a határidő előtt újra be kell neveznie a csapatot.

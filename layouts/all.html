@@ -1,0 +1,27 @@
+{{ define "main" }}
+  {{- $lobbyIndex := and .IsSection (eq .Section "lobby") -}}
+  <article class="mx-auto {{ if $lobbyIndex }}max-w-5xl{{ else if .RegularPages }}max-w-3xl{{ else }}max-w-[68ch]{{ end }}">
+    <a class="mb-5 inline-flex items-center gap-2 py-1 text-sm font-semibold text-zinc-600 hover:underline dark:text-zinc-300 print:hidden" href="{{ .Parent.RelPermalink }}">
+      {{ partial "icon.html" (dict "name" "arrow-left" "class" "size-4") }}
+      {{ if .Parent.IsHome }}{{ i18n "home" }}{{ else }}{{ .Parent.Title }}{{ end }}
+    </a>
+    <h1 class="mb-5 text-3xl font-bold tracking-tight text-balance sm:text-4xl">{{ .Title }}</h1>
+    {{ with .Content }}
+      <div class="prose prose-zinc max-w-none dark:prose-invert prose-headings:scroll-mt-5 prose-headings:text-balance prose-h2:mt-7 prose-h2:mb-3 prose-h2:text-xl prose-a:text-brand-600 prose-a:underline-offset-4 dark:prose-a:text-brand-200 prose-code:before:content-none prose-code:after:content-none{{ if $lobbyIndex }} lg:columns-2 lg:gap-12 lg:prose-h2:break-after-avoid lg:prose-ul:break-inside-avoid{{ end }}">
+        {{ . }}
+      </div>
+    {{ end }}
+    {{ if and .RegularPages (not $lobbyIndex) }}
+      <ul class="mt-6 divide-y divide-zinc-200 dark:divide-zinc-800">
+        {{ range .RegularPages.ByWeight }}
+          <li>
+            <a class="flex items-center justify-between gap-4 py-4 font-semibold hover:underline sm:text-lg" href="{{ .RelPermalink }}">
+              {{ .LinkTitle }}
+              {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-5 shrink-0 text-brand-600 dark:text-brand-300") }}
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    {{ end }}
+  </article>
+{{ end }}

@@ -1,0 +1,9 @@
+{{- $path := printf "screenshots/lobby/%s.%s.png" (.Get "name") .Page.Language.Name -}}
+{{- $alt := .Get "alt" -}}
+{{- with resources.Get $path -}}
+  <a class="not-prose my-5 block w-fit max-w-full overflow-hidden rounded-lg border border-zinc-300 dark:border-zinc-600" href="{{ .RelPermalink }}">
+    <img class="h-auto max-w-full" src="{{ .RelPermalink }}" width="{{ div .Width 2 }}" height="{{ div .Height 2 }}" loading="lazy" alt="{{ $alt }}">
+  </a>
+{{- else -}}
+  {{- errorf "Missing %s at %s" $path .Position -}}
+{{- end -}}

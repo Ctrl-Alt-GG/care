@@ -1,88 +1,30 @@
 ---
-title: "Game Launcher Fixes"
-date: 2026-02-27T10:00:00+01:00
-description: "Steam/EGS/GOG: clear cache, verify files, offline install."
-draft: false
-still_stuck: true
+title: "My game won't launch or update"
+description: "Check the download queue if an update stalls, or verify the game files if the game won't launch."
+weight: 20
 ---
 
+If you can launch the game but the server asks for a different version or mod, [check what the other players are using]({{< relref "/network/cant-see-the-server.md#rejected" >}}).
 
-Steam won't start? Battle.net stuck? Try these.
+## Nothing happens when I press Play
 
-First, check **[Known Issues](/help/known-issues/)**.
+Check that the update has finished. Before reinstalling the game, try verifying its files.
 
-| Launcher | Problem | Jump to |
-|----------|---------|---------|
-| Steam | Won't start | [Steam — Won't start](#steam) |
-| Steam | Game won't update/verify | [Steam — Update/verify](#steam) |
-| Epic Games Store | Won't start | [Epic — Won't start](#epic-games-store) |
-| Epic Games Store | Game won't verify | [Epic — Verify](#epic-games-store) |
-| Battle.net | Won't start | [Battle.net — Won't start](#battlenet) |
-| Battle.net | Game won't scan/repair | [Battle.net — Scan and repair](#battlenet) |
-| GOG Galaxy | Verify/repair | [GOG Galaxy](#gog-galaxy) |
-| Any launcher | Game crashes on launch | [Game crashes on launch](#game-crashes-on-launch) |
+- In [Steam](https://help.steampowered.com/en/faqs/view/0C48-FCBD-DA71-93EB), right-click the game in your library. Choose **Properties > Installed Files > Verify integrity of game files**.
+- In the [Epic Games Launcher](https://www.epicgames.com/help/c-32735058/c-36403860/a17813569?lang=en-US), open the three-dot menu next to the game and choose **Manage > Verify**.
+- In **Battle.net**, click the gear next to **Play**, then **Scan and Repair**.
+- In [GOG Galaxy](https://support.gog.com/hc/en-us/articles/360003930017-My-game-data-is-corrupt-How-can-I-repair-my-game), open the menu next to **Play** and choose **Manage Installation > Verify / Repair**.
 
-## Steam
+Once the launcher has finished checking and repairing files, try again.
 
-### Won't start
-1. Kill all `steam.exe` processes in Task Manager.
-2. Relaunch.
-3. If still broken: delete `%localappdata%\Steam\htmlcache` and `%localappdata%\Steam\browser` folders.
+## The download has stopped {#download}
 
-### Game won't update/verify
-**Clear Download Cache:**
-1. Steam > Settings > Downloads.
-2. Click **Clear Download Cache**.
-3. Steam will restart, and you will need to log in again.
+Check the download queue. Downloads can pause while the launcher unpacks, installs or verifies files. Let it finish.
 
-### Clear cache/repair
-**Verify Integrity:**
-1. Right-click the game in your Library > Properties.
-2. Installed Files tab.
-3. Click **Verify integrity of game files**.
+If several games need updates, pause all but the one you're about to play. Check free space on the drive where you're installing it.
 
-**Repair Library:**
-1. Steam > Settings > Storage.
-2. Select the drive, click the three dots (...) > Repair Library.
+At the LAN, leave [DNS on automatic]({{< relref "/network/network-troubleshooting.md#dns" >}}) so the launcher can use locally cached files.
 
-## Epic Games Store
+## I can't sign in
 
-### Won't start
-1. Kill `EpicGamesLauncher.exe` and `EpicWebHelper.exe` in Task Manager.
-2. Press `Win + R`, type: `%localappdata%`.
-3. Delete the `EpicGamesLauncher\Saved\webcache` folder.
-4. Relaunch.
-
-### Game won't update/verify
-**Verify Files:**
-1. Library.
-2. Click the three dots under the game.
-3. Manage > **Verify**.
-
-## Battle.net
-
-### Won't start
-1. Kill `Agent.exe` and `Battle.net.exe` in Task Manager.
-2. Press `Win + R`, type: `%programdata%`.
-3. Delete the `Battle.net` and `Blizzard Entertainment` folders.
-4. Relaunch.
-
-### Game won't update/verify
-**Scan and Repair:**
-1. Select the game.
-2. Click the gear icon (Options) next to the Play button.
-3. Select **Scan and Repair**.
-
-## GOG Galaxy
-
-**Verify / Repair:**
-1. Right-click the game > Manage installation > **Verify / Repair**.
-
-## Game crashes on launch
-
-If the game closes immediately:
-1. **Verify game files** (see above).
-2. **Antivirus:** Check if it quarantined the .exe.
-3. **Run as Administrator:** Right-click the .exe > Run as administrator.
-4. **Visual C++:** Install the Redistributables (usually in the game folder `_CommonRedist` or download from file server).
-5. **Windowed mode:** Add `-windowed` to launch options.
+Check your phone for a sign-in request. If websites won't load on the same PC, [check your connection]({{< relref "/network/network-troubleshooting.md" >}}).

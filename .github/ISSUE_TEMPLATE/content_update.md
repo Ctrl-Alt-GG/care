@@ -1,32 +1,31 @@
 ---
 name: Content update
-about: A guide needs to be added, corrected, translated, or removed.
+about: Correct a guide or record checks before a LAN.
 title: "[content] "
 labels: content
 ---
 
-## Which page?
+## What does the player need?
 
-- Section: <!-- network / hardware / software / wellness / logistics / help -->
-- Slug: <!-- filename without extension, e.g. `wifi` for content/network/wifi.md -->
-- Language pair:
-  - [ ] Hungarian (`<slug>.md`)
-  - [ ] English (`<slug>.en.md`)
+<!-- Link the affected page or service. What happened and what should change? -->
 
-<!--
-Reminder: Care is bilingual. Any change to one language file usually needs
-the same change in its pair. `weight`, `draft`, `date`, and slugs must stay
-identical across the pair; only `title` and `description` are translated.
--->
+Leave private venue details, invitations, barcodes, credentials and personal
+reports out of this issue and any screenshots.
 
-## What needs to change
+## Before the LAN
 
-<!-- Describe the update. Paste replacement text if you already have it. -->
+<!-- For routine edits, omit checks that don't apply. Use one row per test. -->
 
-## Why
+| Event | Date | Checked by | Page or task | Where tested | Result and follow-up |
+|---|---|---|---|---|---|
+| | | | | | |
 
-<!-- Context: what went wrong at the LAN, new policy, outdated info, etc. -->
+- [ ] Confirm staff identification, the support channel, how to report a concern privately and where to find announcements. Check the printed fallback with the venue uplink unavailable.
+- [ ] Have the venue lead check emergency wording, posted address, exits and meeting point. Confirm which details can be public and which belong in the invitation.
+- [ ] Check a ticket and enter a team in Lobby, then find the next match in Bracket. Check that the venue screens send players to Lobby for entry and Bracket for results.
+- [ ] Open www.ctrl-alt-gg.hu on a wired PC and on mobile data. Confirm the PC gets Spawn and the phone gets the public site. Try Serverlist, TeamSpeak 3, Filehost and Streams from a player seat.
+- [ ] Update both languages and run `npm run check:all`. Check the deployed Azure and nginx sites on a phone, including the help QR code, language switch, old links and a missing page.
 
-## Related links or screenshots
+## After the LAN
 
-<!-- Optional. -->
+- [ ] Remove expired instructions and record questions that came up repeatedly.

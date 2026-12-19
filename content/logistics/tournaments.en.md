@@ -1,39 +1,32 @@
 ---
-title: "Tournaments & Team Sign-up"
-date: 2026-02-27T10:00:00+01:00
-description: "How to register your team correctly and avoid missing the tournament."
-draft: false
+title: "How do we enter a tournament?"
+linkTitle: "Enter a tournament in Lobby"
+description: "Your captain enters the team in Lobby and needs to enter it again if anyone joins or leaves."
+weight: 30
+aliases:
+  - /logistics/during-the-tournament/
 ---
 
-Tournaments add extra excitement to the LAN, but joining them is usually optional.
+Once you've created a team in [Lobby](https://lobby.ctrl-alt-gg.hu/teams/), **your captain still needs to enter it in the tournament**.
 
-## Where to sign up
+Check the tournament announcement for team sizes and the deadline. Everyone needs a [valid ticket]({{< relref "tickets-and-registration.md" >}}). If Lobby lets you enter on your own or with a player missing, enter now and [look for teammates]({{< relref "find-a-team.md" >}}) afterwards.
 
-- Tournament sign-up is handled on the lobby portal: [lobby.ctrl-alt-gg.hu](https://lobby.ctrl-alt-gg.hu/)
-- Some tournaments use a dedicated team page: [lobby.ctrl-alt-gg.hu/teams/](https://lobby.ctrl-alt-gg.hu/teams/)
-- Deadlines are always announced for each event.
+[Already entered and need to change the line-up?]({{< relref "tournaments.md#roster" >}})
 
-## Team size and lineup
+1. The captain [creates the team]({{< relref "/lobby/captain.md" >}}) and shares the link.
+2. Any teammates [apply to join]({{< relref "/lobby/join-team.md" >}}). The captain [accepts their applications]({{< relref "/lobby/captain.md#members" >}}) under **Members**.
+3. Under **Tournament participation**, the captain checks the requirements and selects **Sign up for the next event!**
 
-- Team size depends on the game (for example, 1-3 players).
-- If your roster is not full yet, it is still worth signing up.
-- Some tournaments allow you to compete with fewer players.
+{{< lobby-screen name="checklist" alt="Green ticks show the team meets the size and ticket requirements. The red message says the team hasn't signed up yet." >}}
 
-## Important: finalize the team sign-up
+**Green ticks mean you're ready to enter.** Once the captain submits the entry, the team page will say it's waiting for approval.
 
-- Creating a team and adding members is not enough.
-- The team captain must also click the final tournament sign-up action.
-- Without that final step, your team may not count as entered.
+[Check your entry or find out why the button is missing.]({{< relref "/lobby/entry.md" >}})
 
-## Recruiting teammates
+Once the draw is out, [find your next match in Bracket]({{< relref "/software/follow-tournament.md" >}}).
 
-- If you are missing players, recruit on Discord or at the event.
-- Many strong lineups are formed from mixed groups on-site.
+## Changing the line-up {#roster}
 
-## Ticket requirement
+**If entries have closed, talk to the tournament organiser first.** Lobby cancels even an accepted entry when someone joins or leaves. This also happens if [a pending applicant withdraws]({{< relref "/lobby/entry.md#again" >}}).
 
-- Tournament participation requires a valid event ticket.
-- In team tournaments, every listed member needs a valid ticket.
-
-For ticket details, see [Tickets & Registration](/logistics/tickets-and-registration/).
-For communication and recruiting, see [Communication Channels](/help/communication-channels/).
+If you're [merging two teams or adding a player]({{< relref "find-a-team.md#merge" >}}), your captain needs to enter the team again before the deadline.

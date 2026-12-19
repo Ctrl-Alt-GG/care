@@ -1,47 +1,31 @@
 ---
-title: "What to Bring (and What Not To)"
-date: 2026-02-27T10:00:00+01:00
-description: "A quick checklist for a smooth setup."
-draft: false
+title: "What should I bring?"
+linkTitle: "What to pack"
+description: "Bring a monitor and the right cables for your desktop PC, and check with us first if you need extra desk space."
+weight: 50
+aliases:
+  - /hardware/peripheral-swaps/
+  - /hardware/power-limits-and-cables/
+  - /hardware/what-not-to-plug-in/
 ---
 
-Pack for the setup you actually want to play on. Missing one cable can waste half your Friday.
+**If you're bringing a desktop PC, pack your monitor too.** We provide a chair and an Ethernet cable at each seat.
 
-## Bring
+[Get in touch before the LAN](https://www.ctrl-alt-gg.hu/en/aboutus/) if you need a particular chair, want to bring your own or need extra desk space. If you're bringing two monitors, let us know how wide they are side by side.
 
-- Your **gaming PC** (desktop or laptop)
-- **Power cable / charger** for everything
-- **Monitor** (if you're bringing a desktop) + the right video cable (DP/HDMI)
-- A **power strip** (you'll have limited wall outlets)
-- **Mouse, keyboard, mousepad**
-- A **headset** (speakers are not allowed)
-- **Ethernet adapter** if your laptop has no LAN port (USB-C/USB-A)
-- Any small extras you rely on (controller, DAC, spare batteries)
+## Packing list
 
-You **don't** need to bring an Ethernet cable - we provide those.
+- Laptop and charger, or desktop PC and power cable
+- For a desktop, a monitor with its power cable and the HDMI or DisplayPort cable you normally use
+- Mouse, mouse mat, keyboard, headphones and mic
+- USB receivers and charging cables for wireless gear
+- USB Ethernet adapter if your PC has no Ethernet port. Test it with a cable at home.
+- Phone or security key if you use one to sign in
 
-## Don't bring
+**You'll have up to two power sockets.** If you want to charge your phone as well as plug in your PC and monitor, bring a power strip. Don't plug one strip into another.
 
-- **Speakers**
-- **UPS** units
-- Your own **switches/routers/access points**
-- High-draw appliances (kettle, heater, toaster, mini-fridge)
+## What should I leave at home?
 
-If you're unsure, see [What Not to Plug In](/hardware/what-not-to-plug-in/).
+Speakers, uninterruptible power supplies (UPS), network switches, routers and Wi-Fi access points aren't allowed. Leave kettles and heaters at home too.
 
-## Survival Kit
-
-It's not just your PC that needs to survive; you do too.
-
-- **Sleeping Gear:** Sleeping bag, camping mat, pillow. (Expect gym-floor conditions.)
-- **Hygiene Kit:** Toothbrush, toothpaste, deodorant, towel, shower gel.
-- **Earplugs:** Mandatory if you want to sleep. The hum of 100 PCs is not a lullaby.
-- **Comfortable Clothes:** Layered clothing is recommended.
-
-## Getting your PC there
-
-If transport is a problem, ask in Discord ahead of time - someone usually has room in a car.
-
-## Seating
-
-Seating is **first come, first served**. If you have special needs (e.g. you need a specific chair), let us know before the event.
+[What should I download before the LAN?]({{< relref "/software/before-you-arrive.md" >}})

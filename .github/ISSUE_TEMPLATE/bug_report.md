@@ -21,11 +21,11 @@ labels: bug
 
 ## Environment
 
-- URL: <!-- e.g. https://care.ctrl-alt-gg.hu/network/wifi/ -->
+- URL: <!-- e.g. https://care.ctrl-alt-gg.hu/network/network-troubleshooting/ -->
 - Language: <!-- hu / en -->
-- Browser + version: <!-- e.g. Firefox 128, Chrome 130, Safari 17 -->
+- Browser + version:
 - Device: <!-- desktop / phone / tablet; OS if relevant -->
 
 ## Screenshot or console output
 
-<!-- Optional, but very helpful for layout and JS bugs. -->
+Please remove names, barcodes, passwords, stream keys and invitation details before sharing an example.

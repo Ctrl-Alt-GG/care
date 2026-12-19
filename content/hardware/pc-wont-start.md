@@ -1,49 +1,32 @@
 ---
-title: "Nem indul a gép"
-date: 2026-02-27T10:00:00+01:00
-description: "PSU LED, GPU/RAM újracsatlakoztatás, monitor 'no signal' javítása."
-draft: false
-still_stuck: true
+title: "Nem indul a gép vagy nincs kép"
+linkTitle: "Indítási hibák és túlmelegedés"
+description: "Mit nézz meg, ha nem reagál a gép a bekapcsológombra, sötét marad a monitor, vagy játék közben leáll a gép?"
+weight: 10
+aliases:
+  - /hardware/overheating/
 ---
 
+Ha a melletted ülőknél is elment az áram, szólj egy szervezőnek, és mondd meg, melyik sorban ültök.
 
-A szállítás rázkódása gyakran kilazít dolgokat. Ne pánikolj, valószínűleg csak egy kábel csúszott ki.
+## Megnyomom a bekapcsológombot, de semmi sem történik
 
-Először nézd meg az **[Ismert hibák](/help/known-issues/)** listát.
+Nézd meg, nem lazult-e ki a tápkábel vagy a laptop töltője. Ha a tápegység hátulján is van kapcsoló, nézd meg, hogy **I** állásban van-e. Az **O** a kikapcsolt állás.
 
-**Mit látsz?** Keresd meg a tünetedet, és ugorj a megfelelő részhez.
+## A gép megy, de nincs kép {#screen}
 
-| Tünet | Legvalószínűbb ok | Ugrás |
-|---|---|---|
-| Semmi — nincs fény, nincs ventilátor | Táp ki van kapcsolva vagy kihúzva | [Áramellátás](#1-aramellatas-psu) |
-| Alaplapi LED világít, de nem indul | Előlapi bekapcsológomb csatlakozó | [Áramellátás](#1-aramellatas-psu) |
-| Ventilátorok forognak, kép nincs / "no signal" | Monitor az alaplapba van dugva a GPU helyett | [Monitor](#2-monitor-no-signal) |
-| Ventilátorok rövid ideig forognak, majd leáll (loop) | RAM nincs rendesen bedugva | [Újracsatlakoztatás](#3-alkatreszek-ujracsatlakoztatasa-reseating) |
-| Sípolás indításkor | RAM (folyamatos) vagy GPU (1 hosszú + 2 rövid) | [Újracsatlakoztatás](#3-alkatreszek-ujracsatlakoztatasa-reseating) |
-| BIOS bejön, Windows nem indul | Boot sorrend vagy kilazult meghajtó kábel | [Áramellátás](#1-aramellatas-psu) 3. pont |
+1. Nyisd meg a monitor menüjét a saját gombjával. Ha a menü sem jelenik meg, ellenőrizd a monitor tápkábelét.
+2. Nézd meg, melyik bemenetbe dugtad a kábelt, és azt válaszd ki a menüben. A **HDMI 1** és a **HDMI 2** külön bemenet.
+3. Nézd meg a kábel másik végét is. Ha külön videókártyád van, abba dugd a monitor kábelét. Az alaplapi csatlakozót általában az USB-portok mellett találod.
 
-## 1. Áramellátás (PSU)
+Ha csak a játék indításakor megy el a kép, [próbáld ki az ablakos módot]({{< relref "monitor-refresh-rate.md#game" >}}).
 
-- **Kapcsoló:** Nézd meg a tápegységed hátulján a kapcsolót. "I" állásban van?
-- **Kábel:** Dugd be rendesen. Próbálj ki egy másik konnektort (vagy a szomszéd elosztóját, ha engedi).
-- **LED:** Ha az alaplapi LED világít, kap áramot. Ha nem, akkor a táp vagy a kábel a ludas.
+## Folyton újraindul a gép, vagy a BIOS jön be
 
-## 2. Monitor "No Signal"
+Mielőtt bármit átállítanál, mutasd meg egy szervezőnek, mi van a képernyőn.
 
-A gép zúg, de a kép sötét?
+## Játék közben túlmelegszik a gép {#heat}
 
-1. **Bemenet:** Nyomkodd meg a monitoron a "Source" vagy "Input" gombot. Lehet, hogy HDMI-n várja a jelet, de te DisplayPorton küldöd.
-2. **Kábel:** Húzd ki és dugd vissza mindkét végét.
-3. **GPU:** Biztos, hogy a videókártyába dugtad a monitort, és nem az alaplapba? (Klasszikus hiba.)
+Ha felpörögnek a ventilátorok és lelassul a játék, lépj ki belőle. Nézd meg, nem takarja-e valami a szellőzőnyílásokat. Laptopon az alját is ellenőrizd.
 
-## 3. Alkatrészek újracsatlakoztatása (Reseating)
-
-Ha a gép sípol, vagy elindul-leáll ciklusban ragad:
-
-1. **Áramtalaníts.** Húzd ki a tápkábelt.
-2. **RAM:** Vedd ki a memóriamodulokat, és pattintsd vissza őket határozottan. Hallanod kell a kattanást.
-3. **GPU:** Vedd ki a videókártyát, és tedd vissza. Ellenőrizd a PCIe tápkábeleket is.
-
-## 4. Ha semmi sem segít
-
-Kérj meg egy szomszédot, hogy teszteljétek le az ő tápkábelével vagy monitorával. Ha így sem megy, keress meg egy szervezőt. Van néhány tartalék alkatrészünk tesztelésre, de nem ígérünk csodát.
+Ha a gép túlmelegedésre figyelmeztet, állítsd le. Ha magától kikapcsolt, hagyd kikapcsolva, és kérj segítséget.

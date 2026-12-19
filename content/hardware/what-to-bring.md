@@ -1,47 +1,31 @@
 ---
-title: "Mit hozz magaddal (és mit ne)"
-date: 2026-02-27T10:00:00+01:00
-description: "Rövid ellenőrző lista a zökkenőmentes setuphoz."
-draft: false
+title: "Mit hozzak a LAN-ra?"
+linkTitle: "Mit hozzak magammal?"
+description: "Széket és hálózati kábelt adunk, asztali géphez a monitort és a kábeleit is hozd magaddal."
+weight: 50
+aliases:
+  - /hardware/peripheral-swaps/
+  - /hardware/power-limits-and-cables/
+  - /hardware/what-not-to-plug-in/
 ---
 
-Arra csomagolj, amin valóban játszani akarsz. Egy hiányzó kábel simán elviszi a péntek felét.
+**Asztali géphez monitort is hozz.** Minden helyhez adunk széket és hálózati kábelt.
 
-## Hozd magaddal
+Ha speciális székre van szükséged, saját széket hoznál vagy több hely kell az asztalon, [egyeztess velünk előre](https://www.ctrl-alt-gg.hu/aboutus/). Ha például két monitort hoznál, írd meg, mennyi helyet foglalnak el egymás mellett.
 
-- **Gaming PC** (asztali vagy laptop)
-- **Tápkábel / töltő** mindenhez
-- **Monitor** (ha asztali gépet hozol) + megfelelő videó kábel (DP/HDMI)
-- **Elosztó** (kevés fali konnektor lesz)
-- **Egér, billentyűzet, egérpad**
-- **Headset** (hangszóró nem engedélyezett)
-- **Ethernet adapter**, ha a laptopon nincs LAN port (USB-C/USB-A)
-- Minden kis extra, amire szükséged van (kontroller, DAC, tartalék elem)
+## Mi kerüljön a táskába?
 
-**Ethernet kábelt nem kell hoznod** - azt mi adjuk.
+- Laptop és töltő, vagy asztali gép és tápkábel
+- Asztali géphez monitor a saját tápkábelével és az otthon használt HDMI- vagy DisplayPort-kábellel
+- Egér, egérpad, billentyűzet, fejhallgató és mikrofon
+- Vezeték nélküli egérhez, billentyűzethez vagy headsethez az USB-s vevő és a töltőkábel
+- USB-s Ethernet-adapter, ha a gépeden nincs hálózati csatlakozó. Még otthon próbáld ki kábellel.
+- Telefon vagy biztonsági kulcs, ha azzal hagyod jóvá a belépést
 
-## Ne hozz
+**Fejenként legfeljebb két konnektor jut.** Ha a gép és a monitor mellett a telefonodat is töltenéd, hozz elosztót. Ne dugj egymásba több elosztót.
 
-- **Hangszóró**
-- **UPS**
-- Saját **switch/router/access point**
-- Nagy fogyasztású eszközök (vízforraló, hőfúvó, toaster, mini hűtő)
+## Mit hagyjak otthon?
 
-Ha bizonytalan vagy, nézd meg: [Mit ne dugj be](/hardware/what-not-to-plug-in/).
+Hangfalat, szünetmentes tápegységet (UPS), switchet, routert és saját Wi-Fi-hozzáférési pontot. Vízforralót és hősugárzót sem szabad bedugni.
 
-## Túlélőcsomag
-
-Nem csak a gépednek kell túlélnie, neked is.
-
-- **Alvófelszerelés:** Hálózsák, polifoam/matrac, kispárna. (Tornatermi körülményekre készülj.)
-- **Tisztasági csomag:** Fogkefe, fogkrém, dezodor, törölköző, tusfürdő.
-- **Füldugó:** Kötelező, ha aludni is akarsz. 100 gép zúgása nem altatódal.
-- **Kényelmes ruha:** Réteges öltözködés javasolt.
-
-## Hogyan jut el a géped
-
-Ha gond a szállítás, írj előre Discordon - általában valaki tud helyet adni az autóban.
-
-## Ülésrend
-
-Az ülések **érkezési sorrendben** foglalhatók. Ha speciális igényed van (pl. konkrét szék), szólj az esemény előtt.
+[Mit töltsek le még otthon?]({{< relref "/software/before-you-arrive.md" >}})
