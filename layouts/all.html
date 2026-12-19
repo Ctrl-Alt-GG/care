@@ -7,7 +7,7 @@
     </a>
     <h1 class="mb-5 text-3xl font-bold tracking-tight text-balance sm:text-4xl">{{ .Title }}</h1>
     {{ with .Content }}
-      <div class="prose prose-zinc max-w-none dark:prose-invert prose-headings:scroll-mt-5 prose-headings:text-balance prose-h2:mt-7 prose-h2:mb-3 prose-h2:text-xl prose-a:text-brand-600 prose-a:underline-offset-4 dark:prose-a:text-brand-200 prose-code:before:content-none prose-code:after:content-none{{ if $lobbyIndex }} lg:columns-2 lg:gap-12 lg:prose-h2:break-after-avoid lg:prose-ul:break-inside-avoid{{ end }}">
+      <div class="prose prose-zinc max-w-none dark:prose-invert prose-headings:scroll-mt-5 prose-headings:text-balance prose-h2:mt-7 prose-h2:mb-3 prose-h2:text-xl prose-a:text-brand-600 prose-a:underline-offset-4 dark:prose-a:text-brand-200 prose-code:before:content-none prose-code:after:content-none{{ if $lobbyIndex }} lg:columns-2 lg:gap-12{{ end }}">
         {{ . }}
       </div>
     {{ end }}

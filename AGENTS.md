@@ -32,8 +32,9 @@ site for the LAN. Read the [README](README.md) to run it and the matching
   `i18n/hu.toml` and `i18n/en.toml`. Use `markdownify | plainify | htmlUnescape`
   for titles and descriptions in metadata.
 - Extend existing partials in `layouts/_partials/` for shared template markup.
-  In Markdown, use the `callout` and `problem-link` shortcodes instead of
-  raw HTML. Keep their parameters compatible with `layouts/_shortcodes/`.
+  In Markdown, use the `callout`, `problem-link` and `link-group` shortcodes
+  instead of raw HTML. `link-group` keeps a Lobby index heading with its links.
+  Keep their parameters compatible with `layouts/_shortcodes/`.
 - Use Tailwind utilities and the brand tokens in `assets/css/main.css`.
   Keep the Tailwind import, typography plugin and system dark mode. Shared
   styles belong in `@layer components`. Use `icon.html` for SVGs in `assets/icons/`.

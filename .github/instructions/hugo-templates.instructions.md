@@ -9,7 +9,9 @@ applyTo: 'layouts/**/*.html'
   `404.html` define the `main` block. `alias.html` serves old URLs.
 - `all.html` renders the Markdown body and lists any child guides. Help is
   a section with a body and no child guides. Lobby groups links by task in
-  its two section indexes. Check both sections after changing this template.
+  its two section indexes, each heading and its links in a `link-group` so
+  the two columns can't separate them. Check both sections after changing
+  this template.
 - Templates call partials in `layouts/_partials/`. Markdown calls shortcodes
   in `layouts/_shortcodes/`. Keep the parameters of published shortcodes
   working. Leave blank lines around block shortcodes such as `callout`.

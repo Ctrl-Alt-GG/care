@@ -1,0 +1,6 @@
+{{- /* Keeps a heading and the links under it in one block, so a page laid
+       out in columns can't put them on different sides. Firefox ignores
+       break-after: avoid inside columns, so the heading needs the wrapper. */ -}}
+<section class="break-inside-avoid [&>:last-child]:mb-0">
+  {{ .Inner | .Page.RenderString (dict "display" "block") }}
+</section>

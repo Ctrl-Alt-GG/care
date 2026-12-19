@@ -111,10 +111,12 @@ if (output.has('staticwebapp.config.json')) {
   if (config.responseOverrides?.['404']?.rewrite !== '/404.html') fail('staticwebapp.config.json', 'missing 404 rewrite');
 }
 
-function* elements(node, inMain = false) {
+function* elements(node, inMain = false, inColumns = false, parent = '') {
   if (node.tagName === 'main') inMain = true;
-  if (node.tagName) yield [node.tagName, Object.fromEntries(node.attrs.map(a => [a.name, a.value])), inMain];
-  for (const child of node.childNodes ?? []) yield* elements(child, inMain);
+  const attr = Object.fromEntries((node.attrs ?? []).map(a => [a.name, a.value]));
+  if (node.tagName) yield [node.tagName, attr, inMain, inColumns, parent];
+  if (/(^|\s)(\w+:)*columns-/.test(attr.class ?? '')) inColumns = true;
+  for (const child of node.childNodes ?? []) yield* elements(child, inMain, inColumns, node.tagName ?? parent);
 }
 
 const ids = new Map();
@@ -128,8 +130,11 @@ for (const file of output) {
   const resources = new Set();
   let languageSwitch, refresh;
   let hasContent = false;
-  for (const [tag, attr, inMain] of elements(parseHTML(read('public/' + file)))) {
+  for (const [tag, attr, inMain, inColumns, parent] of elements(parseHTML(read('public/' + file)))) {
     if (inMain && (tag === 'p' || tag === 'li')) hasContent = true;
+    // Columns can put a heading and its links on different sides. A
+    // link-group section keeps them together; Firefox ignores break-after.
+    if (tag === 'h2' && inColumns && parent !== 'section') fail(file, `put h2#${attr.id} in a link-group, or the columns can separate it from its links`);
     if (attr.id) {
       if (targets.has(attr.id)) fail(file, 'duplicate id ' + attr.id);
       targets.add(attr.id);

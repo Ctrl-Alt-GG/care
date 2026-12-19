@@ -6,6 +6,7 @@ weight: 35
 
 [Sign in to Lobby](https://lobby.ctrl-alt-gg.hu/login) · [Register](https://lobby.ctrl-alt-gg.hu/register)
 
+{{< link-group >}}
 ## Teams and tournaments
 
 - [Find a team or recruit another player]({{< relref "/logistics/find-a-team.md" >}})
@@ -17,13 +18,17 @@ weight: 35
 - [Merge two teams after entering]({{< relref "/logistics/find-a-team.md#merge" >}})
 - [Withdraw from a tournament]({{< relref "entry.md#cancel" >}})
 - [Join a game without entering a tournament]({{< relref "/software/join-game.md" >}})
+{{< /link-group >}}
 
+{{< link-group >}}
 ## Tickets and check-in
 
 - [Buy a ticket and save the barcode]({{< relref "/logistics/tickets-and-registration.md" >}})
 - [I've paid but I can't see a barcode]({{< relref "no-barcode.md" >}})
 - [I've arrived at the LAN. Where do I go?]({{< relref "/logistics/first-hour-timeline.md" >}})
+{{< /link-group >}}
 
+{{< link-group >}}
 ## Signing in
 
 - [How do I set up a Lobby account?]({{< relref "register.md" >}})
@@ -32,17 +37,22 @@ weight: 35
 - [I've forgotten my password]({{< relref "password.md" >}})
 - [I want to sign in with Discord]({{< relref "discord.md" >}})
 - [Lobby wants a code and I don't have my phone]({{< relref "lost-phone.md" >}})
+{{< /link-group >}}
 
+{{< link-group >}}
 ## Forms and profiles
 
 - [Where's the form I need to fill in?]({{< relref "forms.md" >}})
 - [Who can see my profile?]({{< relref "profile.md" >}})
 - [Give another player +rep]({{< relref "rep.md" >}})
 - [Check which achievements I've unlocked]({{< relref "achievements.md" >}})
+{{< /link-group >}}
 
+{{< link-group >}}
 ## Account settings
 
 - [Change my email address]({{< relref "email.md" >}})
 - [Change my password]({{< relref "password.md#change" >}})
 - [Set up two-factor authentication and save recovery codes]({{< relref "authenticator.md" >}})
 - [What happens if I delete my account?]({{< relref "delete-account.md" >}})
+{{< /link-group >}}
