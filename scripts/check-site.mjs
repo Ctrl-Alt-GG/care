@@ -80,8 +80,31 @@ for (const key of new Set([...hu, ...en])) {
 }
 
 const errorPages = new Set(['404.html', 'en/404.html']);
-for (const file of [...errorPages, 'favicon.svg', 'staticwebapp.config.json']) {
+for (const file of [...errorPages, 'staticwebapp.config.json']) {
   if (!output.has(file)) fail('public', 'missing ' + file);
+}
+
+// Safari before 26 and home screen shortcuts can't use the SVG, so they need
+// the ICO and PNG copies. Search engines skip icons that aren't square.
+function iconSizes(file) {
+  const data = readFileSync('public/' + file);
+  if (file.endsWith('.svg')) {
+    const box = /\bviewBox="([^"]+)"/.exec(data.toString())?.[1].trim().split(/[\s,]+/).map(Number) ?? [];
+    return [box.slice(2)];
+  }
+  if (file.endsWith('.png') && data.readUInt32BE(0) === 0x89504e47) return [[data.readUInt32BE(16), data.readUInt32BE(20)]];
+  if (file.endsWith('.ico') && data.readUInt32LE(0) === 0x10000) {
+    return Array.from({ length: data.readUInt16LE(4) }, (_, i) => [data[6 + i * 16] || 256, data[7 + i * 16] || 256]);
+  }
+  return [];
+}
+for (const file of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png']) {
+  if (!output.has(file)) {
+    fail('public', 'missing ' + file);
+    continue;
+  }
+  const sizes = iconSizes(file);
+  if (!sizes.length || sizes.some(([width, height]) => !(width > 0) || width !== height)) fail(file, 'expected a square icon in this format');
 }
 if (output.has('staticwebapp.config.json')) {
   const config = JSON.parse(read('public/staticwebapp.config.json'));
@@ -118,14 +141,14 @@ for (const file of output) {
     }
     if (tag === 'meta' && attr['http-equiv'] === 'refresh') refresh = attr.content;
     if (tag === 'img' && !attr.alt?.trim()) fail(file, 'missing alt for ' + attr.src);
-    if (tag === 'link' && ['stylesheet', 'icon'].includes(attr.rel)) {
+    if (tag === 'link' && ['stylesheet', 'icon', 'apple-touch-icon'].includes(attr.rel)) {
       resources.add(attr.rel);
       links.push([file, attr.href, tag]);
     }
     if (tag === 'img' || tag === 'script') links.push([file, attr.src, tag]);
   }
   if (pages.has(file) || errorPages.has(file)) {
-    for (const rel of ['stylesheet', 'icon']) {
+    for (const rel of ['stylesheet', 'icon', 'apple-touch-icon']) {
       if (!resources.has(rel)) fail(file, 'missing ' + rel + ' link');
     }
   }
