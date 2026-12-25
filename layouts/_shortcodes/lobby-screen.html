@@ -1,8 +1,21 @@
 {{- $path := printf "screenshots/lobby/%s.%s.png" (.Get "name") .Page.Language.Name -}}
 {{- $alt := .Get "alt" -}}
+{{- $eager := not (.Page.Store.Get "lobbyScreenSeen") -}}
+{{- .Page.Store.Set "lobbyScreenSeen" true -}}
 {{- with resources.Get $path -}}
-  <a class="not-prose my-5 block w-fit max-w-full overflow-hidden rounded-lg border border-zinc-300 dark:border-zinc-600" href="{{ .RelPermalink }}">
-    <img class="h-auto max-w-full" src="{{ .RelPermalink }}" width="{{ div .Width 2 }}" height="{{ div .Height 2 }}" loading="lazy" alt="{{ $alt }}">
+  {{- $width := div .Width 2 -}}
+  {{- $height := div .Height 2 -}}
+  {{- $webp := .Process "webp q90" -}}
+  {{- $png := . -}}
+  {{- if hugo.IsProduction -}}
+    {{- $webp = $webp | resources.Fingerprint -}}
+    {{- $png = $png | resources.Fingerprint -}}
+  {{- end -}}
+  <a class="not-prose my-5 block w-fit max-w-full overflow-hidden rounded-lg border border-zinc-300 dark:border-zinc-600" href="{{ $png.RelPermalink }}">
+    <picture>
+      <source type="image/webp" srcset="{{ $webp.RelPermalink }}">
+      <img class="h-auto max-w-full" src="{{ $png.RelPermalink }}" width="{{ $width }}" height="{{ $height }}"{{ if not $eager }} loading="lazy"{{ end }} decoding="async" alt="{{ $alt }}">
+    </picture>
   </a>
 {{- else -}}
   {{- errorf "Missing %s at %s" $path .Position -}}

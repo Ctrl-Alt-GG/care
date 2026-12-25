@@ -32,12 +32,12 @@ site for the LAN. Read the [README](README.md) to run it and the matching
   `i18n/hu.toml` and `i18n/en.toml`. Use `markdownify | plainify | htmlUnescape`
   for titles and descriptions in metadata.
 - Extend existing partials in `layouts/_partials/` for shared template markup.
-  In Markdown, use the `callout`, `problem-link` and `link-group` shortcodes
-  instead of raw HTML. `link-group` keeps a Lobby index heading with its links.
-  Keep their parameters compatible with `layouts/_shortcodes/`.
+  In Markdown, use the `link-group` and `lobby-screen` shortcodes in
+  `layouts/_shortcodes/` instead of raw HTML. `link-group` keeps a Lobby index
+  heading with its links.
 - Use Tailwind utilities and the brand tokens in `assets/css/main.css`.
-  Keep the Tailwind import, typography plugin and system dark mode. Shared
-  styles belong in `@layer components`. Use `icon.html` for SVGs in `assets/icons/`.
+  Keep the Tailwind import, typography plugin and system dark mode. Use
+  `icon.html` for SVGs in `assets/icons/`.
 - `static/favicon.svg` is the site icon: the red GG logo filling the square.
   `favicon.ico` (16, 32 and 48 px) and `apple-touch-icon.png` (180 px, fully
   opaque because iOS paints transparent pixels black) are exports of it for
@@ -55,5 +55,5 @@ site for the LAN. Read the [README](README.md) to run it and the matching
 - Edit `.github/workflows/` only for workflow tasks. One checked `public/`
   artifact feeds Azure Static Web Apps and, on pushes to `main`, the nginx
   image on GHCR. Preserve Azure's deployment paths and secret name. Keep
-  missing-page handling in `static/staticwebapp.config.json` and
-  `nginx/default.conf` in sync.
+  missing-page and security header handling in `static/staticwebapp.config.json`
+  and `nginx/default.conf` aligned.

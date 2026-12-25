@@ -24,8 +24,8 @@ aliases:
 - **Csak az egyik.** Mutasd meg egy szervezőnek, melyik oldal milyen hibát ír ki.
 - **Egyik sem.** Nézd meg, mit jelez a gép az [Ethernet beállításainál](#dns).
 
-## IP és DNS Windows 11-ben {#dns}
+## IP és DNS beállítása {#dns}
 
-A **Gépház > Hálózat és internet > Ethernet** oldalon az IP-címnél és a DNS-nél is az **Automatikus (DHCP)** beállítást keresd. Saját DNS-sel előfordulhat, hogy a helyi oldalakat nem éred el.
+Windows 11-ben a **Gépház > Hálózat és internet > Ethernet** oldalon (más rendszeren a vezetékes hálózat beállításainál) az IP-címnél és a DNS-nél is az **Automatikus (DHCP)** beállítást keresd. Saját DNS-sel (például `1.1.1.1` vagy `8.8.8.8`) előfordulhat, hogy a helyi oldalakat nem éred el.
 
-Ha kézzel beállított címet látsz, kérj segítséget, mielőtt átírnád. Ha mindkét beállítás automatikus, de még sincs net, hagyd nyitva az ablakot, és [szólj egy szervezőnek]({{< relref "/help" >}}).
+Ha kézzel beállított címet látsz, fotózd le vagy írd fel, hogy otthon vissza tudd állítani, majd válts **Automatikus (DHCP)** módra. Cégnél használt gépen átállítás előtt kérdezz meg egy szervezőt. Ha mindkét beállítás automatikus, de még sincs net, hagyd nyitva az ablakot, és [szólj egy szervezőnek]({{< relref "/help" >}}).

@@ -1,7 +1,4 @@
 public/
 resources/
 .hugo_build.lock
-hugo_stats.json
-assets/css/compiled/
 node_modules/
-/discord/

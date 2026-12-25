@@ -12,17 +12,9 @@ applyTo: 'layouts/**/*.html'
   its two section indexes, each heading and its links in a `link-group` so
   the two columns can't separate them. Check both sections after changing
   this template.
-- Templates call partials in `layouts/_partials/`. Markdown calls shortcodes
-  in `layouts/_shortcodes/`. Keep the parameters of published shortcodes
-  working. Leave blank lines around block shortcodes such as `callout`.
-- Use `site.Title` for the brand, `.Param` for cascading settings and
-  `.Language.Name` for the language key. Save the current page in `$page`
-  when you need it inside a `range` or `with` block.
-- Use `relref` or `.RelPermalink` for navigation and `.Permalink` for canonical
-  metadata. Use `markdownify | plainify | htmlUnescape` for titles and
-  descriptions in metadata. Keep HTML escaping enabled for content.
-- Put interface labels in both `i18n/hu.toml` and `i18n/en.toml`. Call
-  `{{ i18n "key" }}` from the template.
-- Store decorative icons in `assets/icons/` and include them with
-  `{{ partial "icon.html" (dict "name" "wifi" "class" "size-5") }}`.
-  Give the surrounding link or control a text label.
+- Render block Markdown inside shortcodes with `.Page.RenderString (dict "display" "block")`.
+  Use `markdownify | plainify | htmlUnescape` whenever stripping formatting to
+  plain text so HTML entities are not double-escaped by Go templates.
+- Store decorative 24x24 stroke icons in `assets/icons/` (plus `brand.svg`)
+  and include them via `{{ partial "icon.html" (dict "name" "pc" "class" "size-5") }}`.
+  Give the surrounding link or control an accessible text label.

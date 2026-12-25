@@ -12,7 +12,7 @@ Try your email address in place of your username on the [sign-in page](https://l
 ## I've forgotten my password
 
 1. Open [Forgot password?](https://lobby.ctrl-alt-gg.hu/reset) and enter the email address on your account.
-2. Complete the check and select **Recover Password**.
+2. Complete the CAPTCHA check and select **Recover Password**.
 3. Select **Reset Password** in the email. Enter your new password twice, save it and sign in.
 
 No email? Check your spam folder. If you've just registered, [confirm your email address first]({{< relref "confirmation.md" >}}). If you can't get into that inbox any more, [contact us](https://www.ctrl-alt-gg.hu/en/aboutus/) or find an organiser in a STAFF shirt.

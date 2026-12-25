@@ -12,7 +12,7 @@ A [belépésnél](https://lobby.ctrl-alt-gg.hu/login) a felhasználóneved helye
 ## Elfelejtettem a jelszavam
 
 1. Nyisd meg a [Jelszó visszaállítása](https://lobby.ctrl-alt-gg.hu/reset) oldalt. Add meg a fiókodhoz tartozó e-mail-címet.
-2. Végezd el az ellenőrzést, majd kattints a **Jelszó helyreállítása** gombra.
+2. Végezd el a robotellenőrzést (CAPTCHA), majd kattints a **Jelszó helyreállítása** gombra.
 3. A levélben kattints a **Jelszó visszaállítása** linkre. Írd be kétszer az új jelszavad, mentsd el, majd lépj be vele.
 
 Ha nem jön levél, nézd meg a spam mappát is. Ha most regisztráltál, előbb [erősítsd meg az e-mail-címed]({{< relref "confirmation.md" >}}). Ha már nem férsz hozzá a postafiókodhoz, [írj nekünk](https://www.ctrl-alt-gg.hu/aboutus/), vagy keress egy STAFF pólós szervezőt.

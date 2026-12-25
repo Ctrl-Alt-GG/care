@@ -1,11 +1,11 @@
 ---
 title: "Hol állíthatom be a képfrissítést?"
-linkTitle: "Képfrissítés Windows 11-ben"
+linkTitle: "Képfrissítés beállítása"
 description: "Ha a kép darabosabb, mint otthon, nézd meg, hány Hz-re állította a Windows a monitort."
 weight: 30
 ---
 
-1. Nyisd meg a **Gépház > Rendszer > Kijelző > Speciális megjelenítés** oldalt.
+1. Windows 11-ben nyisd meg a **Gépház > Rendszer > Kijelző > Speciális megjelenítés** oldalt (más rendszeren a kijelző beállításait).
 2. Ha több kijelződ van, válaszd ki azt, amelyiken játszol. Állítsd be az otthon használt képfrissítést. A csillaggal jelölt értékek a felbontást is megváltoztatják.
 3. Ha nem választható a megszokott érték, nézd meg, hogy ugyanazt a kábelt és ugyanazt a bemenetet használod-e, mint otthon.
 

@@ -10,7 +10,7 @@ Open [Lobby registration](https://lobby.ctrl-alt-gg.hu/register). If the form is
 ## With an email address
 
 1. Enter your username and email address, then type your password twice.
-2. Complete the check at the bottom of the form and select **Register**.
+2. Complete the CAPTCHA check at the bottom of the form and select **Register**.
 3. Open the email from Lobby and select **Verify Email Address**. You can now [sign in](https://lobby.ctrl-alt-gg.hu/login) with your username or email address and your password.
 
 {{< lobby-screen name="register" alt="The registration form has Username and Email Address fields, followed by Password and Retype Password." >}}

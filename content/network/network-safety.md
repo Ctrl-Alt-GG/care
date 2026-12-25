@@ -7,7 +7,7 @@ aliases:
   - /network/firewall-and-antivirus-checks/
 ---
 
-Hagyd bekapcsolva a tűzfalat. A LAN-on a **Nyilvános hálózat** profilt használd. Windows 11-ben ezt a **Gépház > Hálózat és internet > Ethernet** oldalon találod.
+Hagyd bekapcsolva a tűzfalat. A LAN-on a **Nyilvános hálózat** (nem megbízható) profilt használd. Windows 11-ben ezt a **Gépház > Hálózat és internet > Ethernet** oldalon találod.
 
 Ha te csatlakoznál más szerveréhez, [ellenőrizd a szervercímet és a hibaüzenetet]({{< relref "cant-see-the-server.md" >}}). Ne nyiss meg találomra portokat.
 

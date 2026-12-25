@@ -7,7 +7,7 @@ aliases:
   - /network/firewall-and-antivirus-checks/
 ---
 
-Keep the firewall on. Use the **Public network** profile at the LAN. In Windows 11 you'll find it under **Settings > Network & internet > Ethernet**.
+Keep your firewall on. Use the **Public network** (untrusted) profile at the LAN. In Windows 11 you'll find it under **Settings > Network & internet > Ethernet**.
 
 If you're joining someone else's game, [check the address and error message]({{< relref "cant-see-the-server.md" >}}). Don't open ports by trial and error.
 

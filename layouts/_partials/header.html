@@ -8,12 +8,12 @@
       <div class="hidden lg:block">{{ partial "menu.html" . }}</div>
       {{ $page := cond (eq .Kind "404") site.Home . }}
       {{ range $page.Translations }}
-        <a class="flex min-h-10 items-center px-2 text-sm font-bold text-brand-600 hover:underline dark:text-brand-300" href="{{ .RelPermalink }}" hreflang="{{ .Language.Name }}" lang="{{ .Language.Name }}" aria-label="{{ .Language.Label }}">{{ upper .Language.Name }}</a>
+        <a class="flex min-h-10 shrink-0 items-center px-2 text-sm font-bold text-brand-600 hover:underline dark:text-brand-300" href="{{ .RelPermalink }}" hreflang="{{ .Language.Name }}" lang="{{ .Language.Name }}">{{ .Language.Label }}</a>
       {{ end }}
     </div>
-    <details class="lg:hidden">
-      <summary class="absolute top-2.5 right-4 flex size-10 cursor-pointer list-none items-center justify-center rounded-lg border border-zinc-300 sm:top-4 sm:right-6 dark:border-zinc-600" aria-label="{{ i18n "menu" }}">
-        {{ partial "icon.html" (dict "name" "menu" "class" "size-6") }}
+    <details class="group lg:hidden">
+      <summary class="absolute top-2.5 right-4 flex size-10 cursor-pointer list-none items-center justify-center rounded-lg border border-zinc-300 group-open:bg-zinc-100 sm:top-4 sm:right-6 dark:border-zinc-600 dark:group-open:bg-zinc-800 [&::-webkit-details-marker]:hidden" aria-label="{{ i18n "menu" }}">
+        {{ partial "icon.html" (dict "name" "menu" "class" "size-5") }}
       </summary>
       <div class="border-t border-zinc-200 py-2 dark:border-zinc-700">
         {{ partial "menu.html" . }}

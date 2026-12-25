@@ -10,7 +10,7 @@ Nyisd meg a [regisztrációs oldalt](https://lobby.ctrl-alt-gg.hu/register). Ha 
 ## E-mail-címmel
 
 1. Írd be a felhasználóneved és az e-mail-címed, majd kétszer a jelszavad.
-2. Végezd el az oldal alján az ellenőrzést, és kattints a **Regisztráció** gombra.
+2. Végezd el az oldal alján a robotellenőrzést (CAPTCHA), és kattints a **Regisztráció** gombra.
 3. A Lobbytól kapott levélben kattints az **E-mail cím megerősítése** linkre. Ezután [lépj be](https://lobby.ctrl-alt-gg.hu/login) a felhasználóneveddel vagy az e-mail-címeddel és a jelszavaddal.
 
 {{< lobby-screen name="register" alt="A regisztrációs űrlapon a felhasználónév és az e-mail-cím alatt két mező van a jelszónak." >}}

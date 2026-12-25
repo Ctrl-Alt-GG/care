@@ -9,7 +9,7 @@ Ha még be vagy lépve a gépeden, **ne jelentkezz ki**. Rögtön [beállíthato
 
 ## A belépésnél akadtam el
 
-1. A **Kód beküldése** gomb alatt kattints a **Nem férsz hozzá az eszközödhöz?** kérdés melletti linkre.
+1. A **Kód beküldése** gomb alatt válaszd a **Kattints ide, hogy használd a helyreállító kódod!** linket.
 2. Írj be egyet a korábban elmentett, még fel nem használt helyreállító kódok közül. Kattints a **Kód beküldése** gombra.
 
 {{< lobby-screen name="challenge" alt="A helyreállító kódot a Kód beküldése gomb alatti linken választhatod." >}}

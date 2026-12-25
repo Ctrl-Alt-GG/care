@@ -9,7 +9,7 @@ Nézd meg a spam mappát is. Ha **Discorddal regisztráltál**, a Lobby nem kül
 ## E-mail-címmel regisztráltam
 
 1. Nyisd meg a [Megerősítő e-mail újraküldése](https://lobby.ctrl-alt-gg.hu/confirm) oldalt. Add meg azt a címet, amellyel regisztráltál.
-2. Végezd el az ellenőrzést, majd kattints a **Megerősítő utasítások újraküldése** gombra.
+2. Végezd el a robotellenőrzést (CAPTCHA), majd kattints a **Megerősítő utasítások újraküldése** gombra.
 3. A legújabb levélben kattints az **E-mail cím megerősítése** linkre, majd [lépj be a Lobbyba](https://lobby.ctrl-alt-gg.hu/login).
 
 {{< lobby-screen name="confirmation" alt="A Megerősítő e-mail újraküldése oldalon az E-mail mezőbe írd a regisztrációkor használt címet." >}}

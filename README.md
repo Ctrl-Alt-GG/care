@@ -9,12 +9,8 @@ Hungarian. [English](https://care.ctrl-alt-gg.hu/en/) has the same guides.
 
 Use the [event checklist](.github/ISSUE_TEMPLATE/content_update.md) to verify
 services, support contacts and the help QR code. Print each home page on A4
-and write in the venue address, staff location and assembly point. Post the
-sheets where people can find them if the network is down. Keep private details
+and write in the venue address, staff location and assembly point. Post the sheets where people can find them if the network is down. Keep private details
 and credentials out of the repository.
-
-The [review and change plan](PLAN.md) explains what changed and which checks
-need a player account or access to the venue.
 
 ## Run locally
 

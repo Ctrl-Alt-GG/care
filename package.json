@@ -9,7 +9,10 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "hugo server --bind 0.0.0.0",
+    "predev": "npm run prebuild",
+    "dev": "hugo server",
+    "dev:lan": "hugo server --bind 0.0.0.0",
+    "prebuild": "node -e \"if(parseInt(process.versions.node,10)<24){console.error('Node >=24 is required (found '+process.version+'). Run: nvm use');process.exit(1)}\"",
     "build": "hugo --environment production --minify --cleanDestinationDir --printI18nWarnings --printPathWarnings --panicOnWarning",
     "check": "node scripts/check-site.mjs",
     "check:all": "npm run build && npm run check"

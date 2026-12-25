@@ -24,8 +24,8 @@ aliases:
 - **Only one.** Show an organiser which page failed and what the browser said.
 - **Neither.** Check the connection status in [Ethernet settings](#dns).
 
-## IP and DNS settings in Windows 11 {#dns}
+## IP and DNS settings {#dns}
 
-Open **Settings > Network & internet > Ethernet**. Look for **Automatic (DHCP)** for both IP and DNS. A custom DNS server can prevent local sites from loading.
+In Windows 11, open **Settings > Network & internet > Ethernet** (or your wired network settings on Windows 10, Linux or macOS). Look for **Automatic (DHCP)** for both IP and DNS. A custom DNS server such as `1.1.1.1` or `8.8.8.8` can prevent local sites from loading.
 
-If either setting is manual, show it to an organiser before changing it. If both are automatic and you're still offline, leave the window open and [ask us for help]({{< relref "/help" >}}).
+If either setting is manual, photograph or note down the values so you can restore them at home, then switch to **Automatic (DHCP)**. On a work laptop, check with an organiser before changing anything. If both are automatic and you're still offline, leave the window open and [ask us for help]({{< relref "/help" >}}).

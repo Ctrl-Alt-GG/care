@@ -1,4 +1,5 @@
 {{- $target := (urls.Parse .Permalink).Path -}}
+{{- $title := .Page.Title | markdownify | plainify | htmlUnescape -}}
 <!doctype html>
 <html lang="{{ .Page.Language.Name }}">
 <head>
@@ -6,7 +7,7 @@
   <meta name="robots" content="noindex">
   <meta http-equiv="refresh" content="0; url={{ $target }}">
   <link rel="canonical" href="{{ .Permalink }}">
-  <title>{{ .Page.Title | plainify }}</title>
+  <title>{{ $title }}</title>
 </head>
-<body><a href="{{ $target }}">{{ .Page.Title }}</a></body>
+<body><a href="{{ $target }}">{{ $title }}</a></body>
 </html>

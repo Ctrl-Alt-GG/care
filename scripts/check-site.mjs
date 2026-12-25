@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { dirname, join, sep } from 'node:path';
+import { basename, dirname, join, sep } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { parse as parseHTML } from 'parse5';
 import { parse as parseYAML } from 'yaml';
@@ -16,6 +16,19 @@ const sectionGuides = new Map();
 const aliases = new Map();
 const weights = new Map();
 
+// Keep pinned Hugo versions aligned across config, devcontainer and CI.
+const hugoToml = read('hugo.toml');
+const hugoMin = /\bmin\s*=\s*['"]([\d.]+)['"]/.exec(hugoToml)?.[1];
+const devcontainerHugo = JSON.parse(read('.devcontainer/devcontainer.json'))
+  .features?.['ghcr.io/devcontainers/features/hugo:1']?.version;
+if (!hugoMin) fail('hugo.toml', 'missing module.hugoVersion.min');
+if (devcontainerHugo !== hugoMin) fail('.devcontainer/devcontainer.json', `expected Hugo ${hugoMin}, found ${devcontainerHugo}`);
+for (const wf of files('.github/workflows').filter(path => path.endsWith('.yml'))) {
+  const wfFile = '.github/workflows/' + wf;
+  const wfHugo = /\bhugo-version:\s*['"]?([\d.]+)['"]?/.exec(read(wfFile))?.[1];
+  if (wfHugo && wfHugo !== hugoMin) fail(wfFile, `expected Hugo ${hugoMin}, found ${wfHugo}`);
+}
+
 // Compare the source too. Drafts never appear in the production HTML.
 function frontMatter(file) {
   const match = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(read(file));
@@ -28,6 +41,42 @@ function frontMatter(file) {
 }
 
 const sources = new Set(files('content').filter(path => path.endsWith('.md')));
+const allMarkdown = [...sources].map(path => read('content/' + path)).join('\n');
+const allTemplates = files('layouts').filter(path => path.endsWith('.html')).map(path => read('layouts/' + path)).join('\n');
+
+for (const shortcode of files('layouts/_shortcodes').filter(path => path.endsWith('.html'))) {
+  const name = basename(shortcode, '.html');
+  if (!new RegExp(`\\{\\{[<%]\\s*${name}\\b`).test(allMarkdown)) {
+    fail('layouts/_shortcodes/' + shortcode, 'unused shortcode');
+  }
+}
+
+for (const icon of files('assets/icons').filter(path => path.endsWith('.svg'))) {
+  const iconFile = 'assets/icons/' + icon;
+  const svg = read(iconFile);
+  if (/<script\b|\bon\w+\s*=|\bstyle\s*=/i.test(svg)) fail(iconFile, 'disallowed script, event handler or inline style in SVG');
+  const name = basename(icon, '.svg');
+  if (!new RegExp(`["']${name}["']`).test(allTemplates)) fail(iconFile, 'unused icon');
+}
+if (/<script\b|\bon\w+\s*=|\bstyle\s*=/i.test(read('static/favicon.svg'))) {
+  fail('static/favicon.svg', 'disallowed script, event handler or inline style in SVG');
+}
+
+const screenshots = new Set(files('assets/screenshots/lobby'));
+for (const shot of screenshots) {
+  const match = /^(.+)\.(hu|en)\.png$/.exec(shot);
+  if (!match) {
+    fail('assets/screenshots/lobby/' + shot, 'expected <name>.hu.png or <name>.en.png');
+    continue;
+  }
+  const [, name, lang] = match;
+  const pair = `${name}.${lang === 'hu' ? 'en' : 'hu'}.png`;
+  if (!screenshots.has(pair)) fail('assets/screenshots/lobby/' + shot, 'missing ' + pair);
+  if (lang === 'hu' && !new RegExp(`lobby-screen\\b[^>]*\\bname="${name}"`).test(allMarkdown)) {
+    fail('assets/screenshots/lobby/' + shot, 'unused screenshot pair ' + name);
+  }
+}
+
 for (const path of new Set([...sources].map(path => path.replace(/\.en\.md$/, '.md')))) {
   const en = path.replace(/\.md$/, '.en.md');
   if (!sources.has(path) || !sources.has(en)) {
@@ -70,13 +119,34 @@ for (const path of new Set([...sources].map(path => path.replace(/\.en\.md$/, '.
 // The translation tables contain one string per key. Hugo also treats missing
 // translations in rendered templates as build errors.
 function keys(lang) {
-  const entries = read('i18n/' + lang + '.toml').matchAll(/^([\w-]+)\s*=\s*"(.+)"/gm);
-  return new Set(Array.from(entries, match => match[1]));
+  const file = 'i18n/' + lang + '.toml';
+  const result = new Set();
+  let tableKey = null;
+  for (const raw of read(file).split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const section = /^\[([\w-]+)\]$/.exec(line);
+    if (section) {
+      tableKey = section[1];
+      continue;
+    }
+    const entry = /^([\w-]+)\s*=\s*(?:"(?:[^"\\]|\\.)+"|'[^']+')$/.exec(line);
+    if (!entry) {
+      fail(file, 'unrecognised TOML entry: ' + line);
+      continue;
+    }
+    const key = tableKey && entry[1] === 'other' ? tableKey : entry[1];
+    tableKey = null;
+    if (result.has(key)) fail(file, 'duplicate key ' + key);
+    result.add(key);
+  }
+  return result;
 }
 const hu = keys('hu');
 const en = keys('en');
 for (const key of new Set([...hu, ...en])) {
   if (!hu.has(key) || !en.has(key)) fail('i18n', 'missing translation for ' + key);
+  if (!new RegExp(`["']${key}["']`).test(allTemplates)) fail('i18n', 'unused translation key ' + key);
 }
 
 const errorPages = new Set(['404.html', 'en/404.html']);
@@ -109,6 +179,12 @@ for (const file of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png']) {
 if (output.has('staticwebapp.config.json')) {
   const config = JSON.parse(read('public/staticwebapp.config.json'));
   if (config.responseOverrides?.['404']?.rewrite !== '/404.html') fail('staticwebapp.config.json', 'missing 404 rewrite');
+  const csp = config.globalHeaders?.['Content-Security-Policy'] ?? '';
+  if (!csp.includes("default-src 'none'")) fail('staticwebapp.config.json', "expected default-src 'none' in Content-Security-Policy");
+}
+const nginxConf = read('nginx/default.conf');
+for (const required of ['server_tokens off;', 'error_page 404 /404.html;', 'error_page 404 /en/404.html;', "default-src 'none'", 'X-Content-Type-Options']) {
+  if (!nginxConf.includes(required)) fail('nginx/default.conf', 'missing ' + required);
 }
 
 function* elements(node, inMain = false, inColumns = false, parent = '') {
@@ -121,7 +197,7 @@ function* elements(node, inMain = false, inColumns = false, parent = '') {
 
 const ids = new Map();
 const links = [];
-const base = new URL(/^baseURL\s*=\s*['"]([^'"]+)/m.exec(read('hugo.toml'))[1]);
+const base = new URL(/^baseURL\s*=\s*['"]([^'"]+)/m.exec(hugoToml)[1]);
 for (const file of output) {
   if (!file.endsWith('.html')) continue;
   const targets = new Set();
@@ -132,6 +208,7 @@ for (const file of output) {
   let hasContent = false;
   for (const [tag, attr, inMain, inColumns, parent] of elements(parseHTML(read('public/' + file)))) {
     if (inMain && (tag === 'p' || tag === 'li')) hasContent = true;
+    if (tag === 'script' || 'style' in attr) fail(file, `disallowed <${tag}> or inline style under strict CSP`);
     // Columns can put a heading and its links on different sides. A
     // link-group section keeps them together; Firefox ignores break-after.
     if (tag === 'h2' && inColumns && parent !== 'section') fail(file, `put h2#${attr.id} in a link-group, or the columns can separate it from its links`);
@@ -150,7 +227,12 @@ for (const file of output) {
       resources.add(attr.rel);
       links.push([file, attr.href, tag]);
     }
-    if (tag === 'img' || tag === 'script') links.push([file, attr.src, tag]);
+    if (tag === 'img') links.push([file, attr.src, tag]);
+    if (tag === 'source' && attr.srcset) {
+      for (const candidate of attr.srcset.split(',')) {
+        links.push([file, candidate.trim().split(/\s+/)[0], tag]);
+      }
+    }
   }
   if (pages.has(file) || errorPages.has(file)) {
     for (const rel of ['stylesheet', 'icon', 'apple-touch-icon']) {
